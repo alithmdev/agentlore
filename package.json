@@ -1,0 +1,47 @@
+{
+  "name": "agentlore",
+  "version": "0.1.0",
+  "description": "Local-first Markdown knowledge base and memory CLI for AI coding agents. Zero dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "agentlore": "bin/agentlore.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "check": "node scripts/privacy-check.mjs",
+    "demo": "node bin/agentlore.mjs --help"
+  },
+  "keywords": [
+    "ai-agents",
+    "markdown",
+    "knowledge-base",
+    "memory",
+    "mcp",
+    "cli",
+    "claude-code",
+    "codex",
+    "cursor",
+    "local-first"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AiBuildsAi/agentlore.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AiBuildsAi/agentlore/issues"
+  },
+  "homepage": "https://github.com/AiBuildsAi/agentlore#readme"
+}
