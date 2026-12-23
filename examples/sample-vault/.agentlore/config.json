@@ -1,0 +1,21 @@
+{
+  "name": "sample-project",
+  "version": 1,
+  "folders": {
+    "notes": "notes",
+    "decisions": "decisions",
+    "journal": "journal"
+  },
+  "ignore": [
+    ".git",
+    "node_modules",
+    ".agentlore",
+    ".obsidian",
+    ".trash"
+  ],
+  "context": {
+    "rules": "RULES.md",
+    "recentJournalDays": 3,
+    "maxTokens": 4000
+  }
+}
