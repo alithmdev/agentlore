@@ -7,8 +7,9 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const BIN = path.join(ROOT, 'bin', 'agentlore.mjs');
 
+/** Resolved, because the macOS temp folder is a symlink and process.cwd() reports the real path. */
 export function tmpDir(prefix = 'agentlore-') {
-  return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  return fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), prefix)));
 }
 
 /** Run the CLI. Returns { code, stdout, stderr, json }. */
