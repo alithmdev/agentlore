@@ -15,7 +15,7 @@ There are no dependencies to install. You only need Node.js 20 or newer.
 ## Guidelines
 
 - Keep it dependency-free. Use the Node.js standard library.
-- Add or update tests for every behavior change. Tests live in `test/` and use `node:test`.
+- Add or update tests for every behavior change. Tests live in `test/` and use `node:test`. Shared helpers live in `support/`, because the runner counts every file in `test/` as a test.
 - Keep command output stable and keep `--json` output machine-readable.
 - Never commit real secrets, personal data or private vault contents. Use made-up examples.
 - Update `README.md` and `CHANGELOG.md` when behavior changes.

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { BIN, ROOT, freshVault, run, tmpDir } from './helpers.mjs';
+import { BIN, ROOT, freshVault, run, tmpDir } from '../support/helpers.mjs';
 
 test('init creates a vault and refuses to overwrite it', () => {
   const dir = freshVault();
