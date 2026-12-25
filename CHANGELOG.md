@@ -13,6 +13,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - `links` and `lint`: broken-link detection, orphan notes, frontmatter, date and secret checks.
 - `mcp`: zero-dependency Model Context Protocol server with 8 tools and vault resources.
 - `setup`: config snippets for Claude Code, Codex, Cursor and generic MCP clients.
-- Secret redaction on write for common API key, token and password shapes.
+- Secret redaction in every saved field for common API key, token and password shapes.
 - `--json` output on every command and documented exit codes.
 - Sample vault, test suite and GitHub Actions CI on Node.js 20, 22 and 24.

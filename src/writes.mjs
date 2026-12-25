@@ -48,7 +48,7 @@ export function initVault(dir, { name, force = false } = {}) {
   const root = path.resolve(dir || '.');
   const cfgPath = path.join(root, META_DIR, CONFIG_FILE);
   if (fs.existsSync(cfgPath) && !force) throw new CliError('a vault already exists at ' + root, 1);
-  const config = { ...DEFAULT_CONFIG, name: name || path.basename(root) || 'vault' };
+  const config = { ...DEFAULT_CONFIG, name: clean(name || path.basename(root)).text || 'vault' };
   for (const f of Object.values(config.folders)) fs.mkdirSync(path.join(root, f), { recursive: true });
   fs.mkdirSync(path.join(root, META_DIR), { recursive: true });
   fs.writeFileSync(cfgPath, JSON.stringify(config, null, 2) + '\n');
@@ -67,25 +67,30 @@ function clean(text) {
   return r;
 }
 
-function splitTags(tags) {
-  if (!tags) return [];
-  const arr = Array.isArray(tags) ? tags : [tags];
-  return [...new Set(arr.flatMap((t) => String(t).split(',')).map((t) => t.trim().replace(/^#/, '').toLowerCase()).filter(Boolean))];
+/** Redact before splitting and lowercasing, or key shapes would no longer match. */
+function cleanTags(tags) {
+  if (!tags) return { tags: [], count: 0 };
+  const parts = (Array.isArray(tags) ? tags : [tags]).map(clean);
+  const list = parts.flatMap((p) => p.text.split(',')).map((t) => t.trim().replace(/^#/, '').toLowerCase()).filter(Boolean);
+  return { tags: [...new Set(list)], count: parts.reduce((s, p) => s + p.count, 0) };
 }
 
 export function addNote(vault, { title, body = '', tags, source, project } = {}) {
   if (!title || !String(title).trim()) throw new CliError('note needs a title: agentlore note "<title>" --body "<text>"', 2);
   const t = clean(title);
   const b = clean(body);
+  const g = cleanTags(tags);
+  const src = clean(source);
+  const proj = clean(project);
   const now = new Date();
   const fm = stringifyFrontmatter({
-    title: t.text, type: 'note', tags: splitTags(tags), source: source || undefined,
-    project: project || undefined, created: isoLocal(now),
+    title: t.text, type: 'note', tags: g.tags, source: src.text || undefined,
+    project: proj.text || undefined, created: isoLocal(now),
   });
   const content = fm + '\n# ' + t.text + '\n' + (b.text ? '\n' + b.text + '\n' : '');
   const file = path.join(safeJoin(vault, vault.config.folders.notes), ymd(now) + '-' + slugify(t.text) + '.md');
   const written = writeNewFile(file, content);
-  return { path: relPath(vault, written), title: t.text, redacted: t.count + b.count };
+  return { path: relPath(vault, written), title: t.text, redacted: t.count + b.count + g.count + src.count + proj.count };
 }
 
 function nextDecisionNumber(vault) {
@@ -107,21 +112,24 @@ export function addDecision(vault, { title, decision = '', why = '', alternative
   if (!DECISION_STATUSES.includes(status)) throw new CliError('status must be one of: ' + DECISION_STATUSES.join(', '), 2);
   const t = clean(title);
   const parts = [decision, why, alternatives].map(clean);
+  const g = cleanTags(tags);
+  const src = clean(source);
+  const sup = clean(supersedes);
   const now = new Date();
   const n = nextDecisionNumber(vault);
   const id = String(n).padStart(4, '0');
   const fm = stringifyFrontmatter({
-    title: t.text, type: 'decision', status, tags: splitTags(tags), source: source || undefined,
-    supersedes: supersedes || undefined, created: isoLocal(now),
+    title: t.text, type: 'decision', status, tags: g.tags, source: src.text || undefined,
+    supersedes: sup.text || undefined, created: isoLocal(now),
   });
   let body = '\n# ' + id + ' ' + t.text + '\n';
   body += '\n## Decision\n\n' + (parts[0].text || t.text) + '\n';
   if (parts[1].text) body += '\n## Why\n\n' + parts[1].text + '\n';
   if (parts[2].text) body += '\n## Alternatives considered\n\n' + parts[2].text + '\n';
-  if (supersedes) body += '\nSupersedes: [[' + supersedes + ']]\n';
+  if (sup.text) body += '\nSupersedes: [[' + sup.text + ']]\n';
   const file = path.join(safeJoin(vault, vault.config.folders.decisions), id + '-' + slugify(t.text) + '.md');
   const written = writeNewFile(file, fm + body);
-  return { path: relPath(vault, written), id, title: t.text, status, redacted: t.count + parts.reduce((s, p) => s + p.count, 0) };
+  return { path: relPath(vault, written), id, title: t.text, status, redacted: [t, ...parts, g, src, sup].reduce((s, p) => s + p.count, 0) };
 }
 
 export function appendLog(vault, { source = 'unknown', done, why, evidence, next, project } = {}) {

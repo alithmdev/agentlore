@@ -91,6 +91,70 @@ test('secrets are redacted before they are written', () => {
   assert.equal(lint.json.counts.error, 0);
 });
 
+/** Every file in the vault, as one string. */
+function vaultText(dir) {
+  return fs.readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((e) => e.isFile())
+    .map((e) => fs.readFileSync(path.join(e.parentPath || e.path, e.name), 'utf8'))
+    .join('\n');
+}
+
+// One case per place a value can be saved from. Tags are
+// lowercased before they are stored, so the checks ignore case.
+const FAKE_KEY = 'AKIA' + 'Q'.repeat(16);
+const SAVED_FIELDS = [
+  ['note title', ['note', 'Key ' + FAKE_KEY, '--body', 'x']],
+  ['note body', ['note', 'T', '--body', FAKE_KEY]],
+  ['note source', ['note', 'T', '--body', 'x', '--source', FAKE_KEY]],
+  ['note tags', ['note', 'T', '--body', 'x', '--tags', 'ok,' + FAKE_KEY]],
+  ['note project', ['note', 'T', '--body', 'x', '--project', FAKE_KEY]],
+  ['decision title', ['decide', 'Key ' + FAKE_KEY]],
+  ['decision text', ['decide', 'T', '--decision', FAKE_KEY]],
+  ['decision why', ['decide', 'T', '--why', FAKE_KEY]],
+  ['decision alternatives', ['decide', 'T', '--alternatives', FAKE_KEY]],
+  ['decision source', ['decide', 'T', '--source', FAKE_KEY]],
+  ['decision tags', ['decide', 'T', '--tags', FAKE_KEY]],
+  ['decision supersedes', ['decide', 'T', '--supersedes', FAKE_KEY]],
+  ['log done', ['log', '--done', FAKE_KEY]],
+  ['log why', ['log', '--done', 'x', '--why', FAKE_KEY]],
+  ['log evidence', ['log', '--done', 'x', '--evidence', FAKE_KEY]],
+  ['log next', ['log', '--done', 'x', '--next', FAKE_KEY]],
+  ['log project', ['log', '--done', 'x', '--project', FAKE_KEY]],
+  ['log source', ['log', '--done', 'x', '--source', FAKE_KEY]],
+];
+
+for (const [name, args] of SAVED_FIELDS) {
+  test('secrets are redacted in the ' + name, () => {
+    const dir = freshVault();
+    const r = run([...args, '--json'], { cwd: dir });
+    assert.equal(r.code, 0, r.stderr);
+    assert.ok(r.json.redacted >= 1, 'reports the redaction');
+    assert.ok(!r.stdout.toLowerCase().includes(FAKE_KEY.toLowerCase()), 'not echoed back');
+    const text = vaultText(dir);
+    assert.ok(!text.toLowerCase().includes(FAKE_KEY.toLowerCase()), 'not saved');
+    assert.match(text, /\[redacted\]/i);
+  });
+}
+
+test('secrets are redacted in the vault name', () => {
+  const dir = tmpDir();
+  const r = run(['init', dir, '--name', FAKE_KEY]);
+  assert.equal(r.code, 0, r.stderr);
+  assert.ok(!r.stdout.includes(FAKE_KEY));
+  assert.ok(!vaultText(dir).includes(FAKE_KEY));
+});
+
+test('ordinary source, tags, project and supersedes values are kept', () => {
+  const dir = freshVault();
+  run(['note', 'Plain', '--body', 'x', '--source', 'codex', '--tags', 'DB,#ops,db', '--project', 'demo'], { cwd: dir });
+  run(['decide', 'Second', '--source', 'codex', '--tags', 'db', '--supersedes', '0001-first'], { cwd: dir });
+  const text = vaultText(dir);
+  assert.match(text, /source: codex\nproject: demo/);
+  assert.match(text, /tags: \[db, ops\]/);
+  assert.match(text, /Supersedes: \[\[0001-first\]\]/);
+  assert.doesNotMatch(text, /\[REDACTED\]/);
+});
+
 test('search supports ranking, filters, JSON output and exit code 1 on no results', () => {
   const dir = freshVault();
   run(['note', 'Database migrations', '--body', 'How we run schema changes', '--tags', 'db'], { cwd: dir });

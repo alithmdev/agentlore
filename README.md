@@ -7,7 +7,7 @@ AI agents forget everything between sessions. agentlore gives them (and you) a p
 - **Plain files.** Every note is a Markdown file with YAML frontmatter. Open it in any editor, diff it in git, keep it forever.
 - **Zero dependencies.** Only the Node.js standard library. Installs in seconds, nothing to audit.
 - **Built for agents.** `--json` output on every command, meaningful exit codes, an MCP server, and `AGENTS.md` instructions generated for you.
-- **Local and private.** Nothing leaves your machine. Text that looks like an API key or password is redacted before it is written.
+- **Local and private.** Nothing leaves your machine. When you save a note, decision or log entry, text that looks like a common API key or password is redacted in every field before it is written. Edits you make by hand are not redacted, but `agentlore lint` flags them.
 
 ## Install
 
