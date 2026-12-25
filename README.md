@@ -5,7 +5,7 @@
 AI agents forget everything between sessions. agentlore gives them (and you) a plain-Markdown vault of notes, decisions and a daily journal, with fast ranked search, link checking, and a one-command **context pack** that any agent can read at the start of a session. It also ships a built-in **MCP server**, so Claude Code, Codex, Cursor and other MCP clients can search and write to the vault directly.
 
 - **Plain files.** Every note is a Markdown file with YAML frontmatter. Open it in any editor, diff it in git, keep it forever.
-- **Zero dependencies.** Only the Node.js standard library. Installs in seconds, nothing to audit.
+- **Zero dependencies.** Only the Node.js standard library, so there are no other packages to install or audit.
 - **Built for agents.** `--json` output on every command, meaningful exit codes, an MCP server, and `AGENTS.md` instructions generated for you.
 - **Local and private.** Nothing leaves your machine. When you save a note, decision or log entry, text that looks like a common API key or password is redacted in every field before it is written. Edits you make by hand are not redacted, but `agentlore lint` flags them.
 
@@ -14,15 +14,13 @@ AI agents forget everything between sessions. agentlore gives them (and you) a p
 Requires Node.js 20 or newer.
 
 ```bash
-# Run without installing
-npx agentlore --help
-
-# Or install globally from a clone
 git clone https://github.com/AiBuildsAi/agentlore.git
 cd agentlore
-npm link
+npm link                 # adds the agentlore command to your PATH
 agentlore --version
 ```
+
+To skip `npm link`, run `node bin/agentlore.mjs` from the clone instead of `agentlore`.
 
 <p align="center">
   <img src="docs/demo.png" alt="agentlore terminal session: saving a note, searching, checking links, and building a context pack" width="820">
