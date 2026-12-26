@@ -1,13 +1,24 @@
-# agentlore
+# AgentLore
 
-**A local-first Markdown knowledge base and memory for AI coding agents.**
+Save the reason behind a project decision and pick up the work in your next session. AgentLore stores notes, decisions and a daily log in local Markdown files. Search from the terminal or connect a coding agent through MCP.
 
-AI agents forget everything between sessions. agentlore gives them (and you) a plain-Markdown vault of notes, decisions and a daily journal, with fast ranked search, link checking, and a one-command **context pack** that any agent can read at the start of a session. It also ships a built-in **MCP server**, so Claude Code, Codex, Cursor and other MCP clients can search and write to the vault directly.
+**Node.js 20+** · **No external runtime packages** · [MIT](LICENSE)
 
-- **Plain files.** Every note is a Markdown file with YAML frontmatter. Open it in any editor, diff it in git, keep it forever.
-- **Zero dependencies.** Only the Node.js standard library, so there are no other packages to install or audit.
-- **Built for agents.** `--json` output on every command, meaningful exit codes, an MCP server, and `AGENTS.md` instructions generated for you.
-- **Local and private.** Nothing leaves your machine. When you save a note, decision or log entry, text that looks like a common API key or password is redacted in every field before it is written. Edits you make by hand are not redacted, but `agentlore lint` flags them.
+## Try the sample project
+
+Run `agentlore search storage` inside the [sample vault](examples/sample-vault) after setup, or open the files here.
+
+- [Why SQLite?](examples/sample-vault/decisions/0001-use-sqlite-for-local-storage.md) The sample app needs one local file and no database setup.
+- [What comes next?](examples/sample-vault/journal/2026-12-23.md) The storage layer is in place. The next task is adding an export command.
+
+<details>
+<summary>See the terminal walkthrough</summary>
+
+![Saving a note, searching the vault and preparing context](docs/demo.png)
+
+</details>
+
+Use `agentlore context` to prepare a short brief for a new session. Your agent needs access to that brief or the vault.
 
 ## Install
 
@@ -21,10 +32,6 @@ agentlore --version
 ```
 
 To skip `npm link`, run `node bin/agentlore.mjs` from the clone instead of `agentlore`.
-
-<p align="center">
-  <img src="docs/demo.png" alt="agentlore terminal session: saving a note, searching, checking links, and building a context pack" width="820">
-</p>
 
 ## Quickstart (2 minutes)
 
@@ -109,20 +116,17 @@ Every command accepts `--json` and `--vault DIR`. The vault is also found by wal
 
 **Instructions file.** `agentlore init` writes an `AGENTS.md` that tells an agent to read `agentlore context` at the start of a session, search before asking, and save what it learns. Copy it into your project's own `AGENTS.md` or `CLAUDE.md`.
 
-**MCP server.** Add this to your MCP client config (for Claude Code and Cursor use `.mcp.json`; `agentlore setup claude` prints it):
+### Connect a coding agent
 
-```json
-{
-  "mcpServers": {
-    "agentlore": {
-      "command": "agentlore",
-      "args": ["mcp", "--vault", "/path/to/your/vault"]
-    }
-  }
-}
-```
+From your vault, run the setup command for your client. It prints the file name and the configuration to add.
 
-For Codex, `agentlore setup codex` prints the TOML block for `~/.codex/config.toml`.
+- Claude Code — `agentlore setup claude` → `.mcp.json`
+- Cursor — `agentlore setup cursor` → `.cursor/mcp.json`
+- Codex — `agentlore setup codex` → `~/.codex/config.toml`
+
+Merge the snippet into your existing settings. Check which files your client can read and where it sends context before connecting a vault.
+
+AgentLore stores files locally. Connected clients may send context to their providers. Keep sensitive information out of the vault. Automatic redaction covers common patterns and does not apply to edits you make by hand.
 
 MCP tools: `lore_context`, `lore_search`, `lore_read`, `lore_list`, `lore_note`, `lore_decide`, `lore_log`, `lore_check`. Every document is also exposed as an MCP resource (`agentlore:///<path>`).
 
