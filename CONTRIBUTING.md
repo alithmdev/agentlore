@@ -5,7 +5,7 @@ Thanks for helping improve agentlore.
 ## Setup
 
 ```bash
-git clone https://github.com/AiBuildsAi/agentlore.git
+git clone https://github.com/alithmdev/agentlore.git
 cd agentlore
 npm test
 ```

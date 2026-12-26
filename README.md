@@ -14,7 +14,7 @@ AI agents forget everything between sessions. agentlore gives them (and you) a p
 Requires Node.js 20 or newer.
 
 ```bash
-git clone https://github.com/AiBuildsAi/agentlore.git
+git clone https://github.com/alithmdev/agentlore.git
 cd agentlore
 npm link                 # adds the agentlore command to your PATH
 agentlore --version

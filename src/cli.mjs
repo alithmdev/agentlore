@@ -103,7 +103,7 @@ const HELP = [
   'Environment',
   '  AGENTLORE_VAULT Path to the vault to use',
   '',
-  'Docs: https://github.com/AiBuildsAi/agentlore',
+  'Docs: https://github.com/alithmdev/agentlore',
 ].join('\n');
 
 const COMMAND_HELP = {

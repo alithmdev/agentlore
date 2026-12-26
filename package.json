@@ -38,10 +38,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AiBuildsAi/agentlore.git"
+    "url": "git+https://github.com/alithmdev/agentlore.git"
   },
   "bugs": {
-    "url": "https://github.com/AiBuildsAi/agentlore/issues"
+    "url": "https://github.com/alithmdev/agentlore/issues"
   },
-  "homepage": "https://github.com/AiBuildsAi/agentlore#readme"
+  "homepage": "https://github.com/alithmdev/agentlore#readme"
 }
