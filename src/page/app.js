@@ -252,7 +252,7 @@
   }
   let hush;
   function say(text) { $('said').textContent = text; clearTimeout(hush); hush = setTimeout(() => { $('said').textContent = ''; }, 4500); }
-  function take(out) { ({ data, mark } = out); if (BOOT.app) ({ home, agents, root } = out); $('find').value.trim() ? search() : draw(); }
+  function take(out) { ({ data, mark } = out); if (BOOT.app) ({ home, agents, root } = out); $('find').value.trim() ? search() : draw(); if (out.lost) say('The folder of this project is not there any more. If you moved it, open it at its new place.'); }
 
   async function change(d, status) {
     try { take(await call('/api/mark', { path: d.path, status })); say(WORDS[status] + ': ' + d.title); main.focus({ preventScroll: true }); } catch (e) { say(e.message); draw(); }

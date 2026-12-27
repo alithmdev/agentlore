@@ -75,7 +75,13 @@ function cleanTags(tags) {
   return { tags: [...new Set(list)], count: parts.reduce((s, p) => s + p.count, 0) };
 }
 
+/** A project whose folder was moved or deleted is not quietly started again, empty, in the old place. */
+export function stillThere(vault) {
+  if (!fs.existsSync(vault.root)) throw new CliError('The folder of this project is not there any more: ' + vault.root + '. If it was moved, open it at its new place.', 1);
+}
+
 export function addNote(vault, { title, body = '', tags, source, project } = {}) {
+  stillThere(vault);
   if (!title || !String(title).trim()) throw new CliError('note needs a title: agentlore note "<title>" --body "<text>"', 2);
   const t = clean(title);
   const b = clean(body);
@@ -119,6 +125,7 @@ export function findDecision(vault, ref, docs = listDocs(vault)) {
 
 /** Change only the status line of a decision. The rest of the file stays byte for byte. */
 export function setDecisionStatus(vault, ref, status, docs = listDocs(vault)) {
+  stillThere(vault);
   status = String(status ?? '').toLowerCase();
   if (!DECISION_STATUSES.includes(status)) throw new CliError('status must be one of: ' + DECISION_STATUSES.join(', '), 2);
   const doc = findDecision(vault, ref, docs);
@@ -139,6 +146,7 @@ export function setDecisionStatus(vault, ref, status, docs = listDocs(vault)) {
 }
 
 export function addDecision(vault, { title, decision = '', why = '', alternatives = '', status = 'accepted', tags, source, supersedes } = {}) {
+  stillThere(vault);
   if (!title || !String(title).trim()) throw new CliError('decision needs a title: agentlore decide "<title>" --why "<reason>"', 2);
   status = String(status).toLowerCase();
   if (!DECISION_STATUSES.includes(status)) throw new CliError('status must be one of: ' + DECISION_STATUSES.join(', '), 2);
@@ -168,6 +176,7 @@ export function addDecision(vault, { title, decision = '', why = '', alternative
 }
 
 export function appendLog(vault, { source = 'unknown', done, why, evidence, next, project } = {}) {
+  stillThere(vault);
   if (!done || !String(done).trim()) throw new CliError('log needs --done "<what was done>"', 2);
   const now = new Date();
   const fields = { done, why, evidence, next, project };

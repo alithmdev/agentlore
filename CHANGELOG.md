@@ -2,14 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [0.3.0] - 2026-12-28
+## [0.3.1] - 2026-12-28
 
-- AgentLore is an app you download and install, for Windows, Mac and Linux. It needs nothing else, no Node and no terminal.
+- AgentLore is an app you download and install (0.3.0 was never released), for Windows, Mac and Linux. It needs nothing else, no Node and no terminal.
 - A first page: start a project, open one you have, or look around in an example. It remembers your projects.
 - Connect Claude Code, the Claude app, Codex or Cursor with one click, and take them out again. Everything else in their settings stays as it is, and a copy of the old file is kept.
 - `agentlore app`, `connect` and `disconnect` do the same from the terminal.
 - `agentlore mcp --fallback DIR` uses the project of the folder an agent works in, and DIR if there is none.
 - A document with thousands of open brackets no longer takes seconds to show.
+- When the folder of a project is moved or deleted while AgentLore has it open, it says so. Before, a new note started a second, empty project in the old place.
 
 ## [0.2.0] - 2026-12-28
 

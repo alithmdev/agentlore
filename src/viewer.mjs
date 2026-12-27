@@ -148,7 +148,13 @@ export function createViewer(vault, version, { app = false, inWindow = false, wh
     return a.length === b.length && crypto.timingSafeEqual(a, b);
   };
   // Everything the page needs to draw itself, with or without an open vault.
-  const all = () => ({
+  const gone = () => Boolean(vault) && !fs.existsSync(vault.root);
+  const all = () => {
+    const lost = app && gone() ? vault.root : undefined;
+    if (lost) vault = null;
+    return { lost, ...now() };
+  };
+  const now = () => ({
     mark: vault ? signature(vault) : '', data: vault ? viewData(vault) : null,
     ...(app ? { home: homeData(where), agents: agentStates(where), root: vault ? vault.root : null } : {}),
   });
@@ -171,7 +177,7 @@ export function createViewer(vault, version, { app = false, inWindow = false, wh
         return send(200, 'text/html', page({ live: true, app, inWindow, version, key, ...all() }, newNonce()));
       }
       if (!same(req.headers['x-agentlore-key'])) return json(403, { error: 'wrong key' });
-      if (req.method === 'GET' && url.pathname === '/api/mark') return json(200, { mark: vault ? signature(vault) : '' });
+      if (req.method === 'GET' && url.pathname === '/api/mark') return json(200, { mark: gone() ? 'gone' : vault ? signature(vault) : '' });
       if (req.method === 'GET' && url.pathname === '/api/data') return json(200, all());
       if (req.method === 'GET' && url.pathname === '/api/search') {
         if (!vault) return json(200, { hits: [] });

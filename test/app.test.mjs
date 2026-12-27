@@ -178,6 +178,14 @@ test('app: from nothing to a project with a connected agent', async () => {
     assert.deepEqual([closed.data, closed.root, closed.home.recent[0].name], [null, null, 'Shop']);
     assert.equal((await app.call('/api/open', { folder })).data.name, 'Shop');
     assert.equal((await app.call('/api/open', { folder: where.home })).code, 400);
+    fs.renameSync(folder, folder + ' moved');
+    const late = await app.call('/api/note', { title: 'Too late' });
+    assert.match(late.error, /not there any more/);
+    assert.equal(fs.existsSync(folder), false, 'the old place stays empty');
+    assert.equal((await app.call('/api/mark')).mark, 'gone');
+    const after = await app.call('/api/data');
+    assert.deepEqual([after.data, after.root, after.lost, after.home.recent[0].here], [null, null, folder, false]);
+    assert.equal((await app.call('/api/open', { folder: folder + ' moved' })).data.docs.filter((d) => d.kind === 'decision').length, 1);
     assert.equal((await app.call('/api/new', { name: 'x', folder }, { 'x-agentlore-key': 'no' })).code, 403);
   } finally { app.close(); }
 });
