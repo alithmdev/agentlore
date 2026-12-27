@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [0.2.0] - 2026-12-27
+## [0.2.0] - 2026-12-28
 
 ### Added
 - `open`: the vault as an app in your browser. It starts with the next step from the log, the decisions that are still open and the ones that are settled. It follows the files while an agent writes, and you can write, settle and turn down decisions there. It answers only this computer, and only with the key in its address.
