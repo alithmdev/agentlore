@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="%%POLICY%%">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>AgentLore</title>
+<style nonce="%%NONCE%%">%%STYLE%%</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="app">
+  <header class="rail">
+    <a class="name" href="#/now" id="name"></a>
+    <label class="find"><span class="hide">Search</span><input id="find" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-keyshortcuts="/"></label>
+    <nav id="nav" aria-label="Sections"></nav>
+    <div class="foot">
+      <button id="write" class="main" type="button" hidden>Write something down</button>
+      <p id="state" role="status"></p>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+</div>
+<dialog id="form" aria-labelledby="form-title"></dialog>
+<div id="said" role="status" aria-live="polite"></div>
+<noscript><p>This page needs JavaScript. The same content is in the Markdown files of the vault.</p></noscript>
+<script nonce="%%NONCE%%">const BOOT = %%BOOT%%;
+%%SCRIPT%%</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "name": "agentlore",
-  "version": "0.1.0",
-  "description": "Local-first Markdown knowledge base and memory CLI for AI coding agents. Zero dependencies.",
+  "version": "0.2.0",
+  "description": "Keep project decisions and work logs in Markdown. See them in a local app, search them from the terminal, or share them with your coding agent. No dependencies.",
   "license": "MIT",
   "type": "module",
   "bin": {

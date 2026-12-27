@@ -5,18 +5,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CliError } from './core.mjs';
+import { CliError, slugify } from './core.mjs';
 import { listDocs, loadVault, resolveDoc } from './vault.mjs';
 import { searchDocs } from './search.mjs';
-import { addDecision, addNote, appendLog, initVault } from './writes.mjs';
+import { addDecision, addNote, appendLog, initVault, setDecisionStatus } from './writes.mjs';
 import { buildContext, setupSnippet, vaultStats } from './context.mjs';
 import { backlinks, checkLinks } from './links.mjs';
 import { lintVault } from './lint.mjs';
 import { serveMcp } from './mcp.mjs';
+import { exportPage, openViewer } from './viewer.mjs';
 
 export const VERSION = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'package.json'), 'utf8')).version;
 
-const BOOL = new Set(['json', 'help', 'version', 'force', 'full', 'strict', 'orphans', 'stdin']);
+const BOOL = new Set(['json', 'help', 'version', 'force', 'full', 'strict', 'orphans', 'stdin', 'browser']);
 const ALIAS = { h: 'help', v: 'version', t: 'tags', n: 'limit', q: 'query', s: 'source' };
 
 export function parseArgs(argv) {
@@ -72,8 +73,15 @@ const HELP = [
   '  decide <title> [--decision T] [--why T] [--alternatives T]',
   '                 [--status proposed|accepted|rejected|superseded] [--supersedes REF]',
   '                                   Record a decision in decisions/',
+  '  mark <decision> --status S       Change a decision to proposed, accepted, rejected',
+  '                                   or superseded (by number, file name or title)',
   '  log --done T [--source S] [--why T] [--evidence T] [--next T]',
   '                                   Append to today\'s journal',
+  '',
+  'See',
+  '  open [--port N] [--no-browser]   Open the vault as an app in your browser. It updates',
+  '                                   while an agent writes and stays on this computer',
+  '  export [--out FILE]              Save the vault as one HTML file you can hand to someone',
   '',
   'Read',
   '  search <query> [--tag T] [--type T] [--limit N]',
@@ -167,7 +175,34 @@ const commands = {
       status: opts.status || 'accepted', tags: opts.tags, source: opts.source, supersedes: opts.supersedes,
     });
     const warn = res.redacted ? '\n  note: redacted ' + plural(res.redacted, 'possible secret') : '';
-    out(opts, res, 'Saved decision ' + res.path + ' (' + res.status + ')' + warn);
+    out(opts, res, 'Saved decision ' + res.path + ' (' + res.status + ')' + (res.replaced ? '\n  ' + res.replaced + ' is now superseded' : '') + warn);
+    return 0;
+  },
+
+  mark(positional, opts) {
+    const vault = getVault(opts);
+    const ref = positional.join(' ');
+    if (!ref || !opts.status) throw new CliError('mark needs a decision and a status: agentlore mark 3 --status accepted', 2);
+    const res = setDecisionStatus(vault, ref, opts.status);
+    out(opts, res, res.changed ? res.path + ': ' + res.before + ' -> ' + res.status : res.path + ' is already ' + res.status);
+    return 0;
+  },
+
+  async open(_p, opts) {
+    const vault = getVault(opts);
+    const view = await openViewer(vault, VERSION, { port: opts.port, browser: opts.browser !== false });
+    out(opts, { url: view.url, root: vault.root }, 'AgentLore is open at ' + view.url + '\nOnly this computer can reach it. Press Ctrl+C to close it.');
+    await view.closed;
+    return 0;
+  },
+
+  export(_p, opts) {
+    const vault = getVault(opts);
+    const file = path.resolve(opts.out || slugify(vault.config.name) + '.html');
+    const page = exportPage(vault, VERSION);
+    fs.writeFileSync(file, page.html);
+    const warn = page.redacted ? '\n  note: redacted ' + plural(page.redacted, 'possible secret') : '';
+    out(opts, { path: file, documents: page.documents, redacted: page.redacted }, 'Saved ' + plural(page.documents, 'document') + ' to ' + file + warn + '\n  Everything in the vault is in this file. Read it before you share it.');
     return 0;
   },
 

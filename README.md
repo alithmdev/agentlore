@@ -1,8 +1,25 @@
 # AgentLore
 
-Save the reason behind a project decision and pick up the work in your next session. AgentLore stores notes, decisions and a daily log in local Markdown files. Search from the terminal or connect a coding agent through MCP.
+Save the reason behind a project decision and pick up the work in your next session. AgentLore stores notes, decisions and a daily log in local Markdown files. Read them in a small app on your own computer, search from the terminal, or connect a coding agent through MCP.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/app-dark.png">
+  <img alt="The AgentLore app: the next step from the log on top, open and settled decisions below" src="docs/app-light.png">
+</picture>
 
 **Node.js 20+** · **No external runtime packages** · [MIT](LICENSE)
+
+## See where a project stands
+
+```bash
+agentlore open
+```
+
+This opens your vault as an app in the browser. The first screen shows where to pick up, what is still open and what is settled. When an agent saves something, it appears by itself. You can write there too, and settle or turn down a proposal with one click.
+
+It runs on your own computer, answers no other machine, and needs the key in its address. Your Markdown files stay the only copy.
+
+To hand the whole thing to somebody who doesn't use AgentLore, run `agentlore export`. It saves one HTML file they can open and search. Everything in the vault is in that file, so read it before you share it.
 
 ## Try the sample project
 
@@ -96,6 +113,9 @@ Fast installs, no supply-chain surface, and it runs anywhere Node runs.
 | `agentlore note <title> [--body T] [--tags a,b]` | Save a note (body can also come from stdin) |
 | `agentlore decide <title> [--why T] [--status S]` | Record a numbered decision with its reasoning |
 | `agentlore log --done T [--source S] [--why T] [--next T]` | Append an entry to today's journal |
+| `agentlore mark <decision> --status S` | Change where a decision stands, by number, file name or title |
+| `agentlore open [--port N] [--no-browser]` | Open the vault as an app in your browser |
+| `agentlore export [--out FILE]` | Save the vault as one HTML file for reading |
 | `agentlore search <query>` | Ranked BM25 full-text search with filters |
 | `agentlore list [--type T] [--tag T]` | List documents |
 | `agentlore show <path\|title>` | Print a document with its backlinks and outgoing links |
@@ -172,6 +192,7 @@ my-vault/
 - `src/links.mjs`: link extraction (skipping code blocks), resolution, backlinks, orphans.
 - `src/lint.mjs`: health checks.
 - `src/context.mjs`: context packs with a token budget, agent setup snippets.
+- `src/viewer.mjs`, `src/page/`, `src/markdown.mjs`: the app behind `open`, the file behind `export`, and the Markdown renderer both use.
 - `src/mcp.mjs`: zero-dependency MCP server (tools and resources).
 
 Search reads the vault on each call, so there is no index to rebuild and results are never stale.

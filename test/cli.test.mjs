@@ -6,6 +6,8 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { BIN, ROOT, freshVault, run, tmpDir } from '../support/helpers.mjs';
 
+const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+
 test('init creates a vault and refuses to overwrite it', () => {
   const dir = freshVault();
   for (const f of ['.agentlore/config.json', 'RULES.md', 'INDEX.md', 'AGENTS.md', 'notes', 'decisions', 'journal']) {
@@ -20,8 +22,8 @@ test('help and version work, unknown commands exit 2', () => {
   const help = run(['--help']);
   assert.equal(help.code, 0);
   assert.match(help.stdout, /Usage: agentlore <command>/);
-  assert.match(help.stdout, /agentlore 0\.1\.0/);
-  assert.equal(run(['-v']).stdout.trim(), '0.1.0');
+  assert.ok(help.stdout.startsWith('agentlore ' + VERSION + ' '));
+  assert.equal(run(['-v']).stdout.trim(), VERSION);
   const bad = run(['frobnicate']);
   assert.equal(bad.code, 2);
   assert.match(bad.stderr, /unknown command/);

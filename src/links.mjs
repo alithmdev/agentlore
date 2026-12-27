@@ -63,12 +63,32 @@ export function extractLinks(doc) {
 
 const noExt = (p) => p.replace(/\.(md|markdown)$/i, '');
 
+/** True for the folder's own content. A sibling such as "vault-old" does not count. */
+const inside = (root, abs) => abs === root || abs.startsWith(root.endsWith(path.sep) ? root : root + path.sep);
+
 /** Resolve a link target to a vault-relative path, or null when broken. */
 export function resolveLink(vault, link, docs) {
+  return linkResolver(vault, docs)(link);
+}
+
+/** Build the lookup tables once and resolve many links with them. */
+export function linkResolver(vault, docs) {
+  const byPath = new Map();
+  const byName = new Map();
+  for (const d of docs) {
+    byPath.set(d.path.toLowerCase(), d.path);
+    byPath.set(noExt(d.path).toLowerCase(), d.path);
+    for (const name of [path.basename(noExt(d.path)).toLowerCase(), 'title:' + d.title.toLowerCase()]) {
+      if (!byName.has(name)) byName.set(name, d);
+    }
+  }
+  const order = new Map(docs.map((d, i) => [d, i]));
+  return (link) => resolveWith(vault, link, byPath, byName, order);
+}
+
+function resolveWith(vault, link, byPath, byName, order) {
   const t = link.target;
   if (!t) return link.from; // [[#heading]] inside the same file
-  const byPath = new Map();
-  for (const d of docs) { byPath.set(d.path.toLowerCase(), d.path); byPath.set(noExt(d.path).toLowerCase(), d.path); }
 
   const candidates = [];
   if (link.style === 'markdown') {
@@ -86,21 +106,22 @@ export function resolveLink(vault, link, docs) {
   for (const c of candidates) {
     if (/\.[a-z0-9]{1,6}$/i.test(c) && !/\.(md|markdown)$/i.test(c)) {
       const abs = path.resolve(vault.root, c);
-      if (abs.startsWith(vault.root) && fs.existsSync(abs)) return relPath(vault, abs);
+      if (inside(vault.root, abs) && fs.existsSync(abs)) return relPath(vault, abs);
     }
   }
   if (link.style === 'wiki' && !t.includes('/')) {
     const stem = noExt(t).toLowerCase();
-    const hits = docs.filter((d) => path.basename(noExt(d.path)).toLowerCase() === stem || d.title.toLowerCase() === t.toLowerCase());
-    if (hits.length >= 1) return hits[0].path;
+    const hits = [byName.get(stem), byName.get('title:' + t.toLowerCase())].filter(Boolean);
+    if (hits.length) return hits.sort((x, y) => order.get(x) - order.get(y))[0].path;
   }
   return null;
 }
 
 export function buildLinkGraph(vault, docs) {
   const links = [];
+  const resolve = linkResolver(vault, docs);
   for (const d of docs) {
-    for (const l of extractLinks(d)) links.push({ ...l, resolved: resolveLink(vault, l, docs) });
+    for (const l of extractLinks(d)) links.push({ ...l, resolved: resolve(l) });
   }
   return links;
 }
