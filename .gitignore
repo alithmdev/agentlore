@@ -3,3 +3,9 @@ node_modules/
 coverage/
 .agentlore/index.json
 .DS_Store
+node_modules/
+out/
+desktop/bin/
+desktop/target/
+desktop/icons/
+desktop/gen/

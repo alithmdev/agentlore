@@ -1,0 +1,8 @@
+{
+  "identifier": "main",
+  "description": "The page gets no rights. What it needs from the computer goes through the AgentLore program.",
+  "windows": [
+    "main"
+  ],
+  "permissions": []
+}

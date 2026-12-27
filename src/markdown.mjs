@@ -19,11 +19,11 @@ function inline(text, resolve) {
   };
   let s = String(text).replace(/\u0000/g, '');
   s = s.replace(new RegExp('(' + TICK + '+)([\\s\\S]*?[^' + TICK + '])\\1(?!' + TICK + ')', 'g'), (_, t, code) => keep('<code>' + escapeHtml(code.trim()) + '</code>'));
-  s = s.replace(/!?\[\[([^\]\n]+?)\]\]/g, (_, inner) => {
+  s = s.replace(/!?\[\[([^[\]\n]+?)\]\]/g, (_, inner) => {
     const [target, alias] = inner.split('|');
     return internal(target, (alias || target).trim(), 'wiki');
   });
-  s = s.replace(/(!?)\[([^\]\n]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g, (_, bang, label, url) => {
+  s = s.replace(/(!?)\[([^[\]\n]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g, (_, bang, label, url) => {
     if (SAFE_URL.test(url)) return keep('<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(label || url) + '</a>');
     if (bang || /^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith('//')) return keep(escapeHtml(label || url));
     let target = url;

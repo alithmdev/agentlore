@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AgentLore",
+  "mainBinaryName": "agentlore-app",
+  "version": "0.3.0",
+  "identifier": "dev.alithm.agentlore",
+  "build": {
+    "frontendDist": "web"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "dmg",
+      "deb",
+      "rpm"
+    ],
+    "publisher": "Alithm",
+    "homepage": "https://alithm.dev/agentlore/",
+    "copyright": "Alithm, MIT license",
+    "category": "DeveloperTool",
+    "shortDescription": "Project memory for you and your coding agent",
+    "longDescription": "AgentLore keeps what a project has decided, learned and finished in a folder of plain text files. You read it in a window, your coding agent reads it too and adds to it. No account, nothing is sent anywhere.",
+    "externalBin": [
+      "bin/agentlore"
+    ],
+    "resources": {
+      "../LICENSE": "LICENSE.txt",
+      "bin/NODE-LICENSE.txt": "NODE-LICENSE.txt"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerHooks": "hooks.nsh"
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "13.5",
+      "signingIdentity": "-",
+      "entitlements": "entitlements.plist"
+    }
+  }
+}

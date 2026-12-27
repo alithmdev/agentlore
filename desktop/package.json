@@ -1,0 +1,11 @@
+{
+  "name": "agentlore-desktop",
+  "private": true,
+  "license": "MIT",
+  "description": "Only the tools that put the installers together. AgentLore itself has no dependencies.",
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1",
+    "esbuild": "0.28.2",
+    "postject": "1.0.0-alpha.6"
+  }
+}

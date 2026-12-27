@@ -1,25 +1,25 @@
 # AgentLore
 
-Save the reason behind a project decision and pick up the work in your next session. AgentLore stores notes, decisions and a daily log in local Markdown files. Read them in a small app on your own computer, search from the terminal, or connect a coding agent through MCP.
+Your coding agent starts every session with an empty head. AgentLore keeps what a project decided, why, and what comes next, in plain Markdown files on your computer. You read it in a window. Claude Code, Codex and Cursor read it too, and add to it.
+
+**[Download it](https://github.com/alithmdev/agentlore/releases/latest)** for Windows, Mac or Linux. There's nothing else to install. · [What it does](https://alithm.dev/agentlore/) · [MIT](LICENSE)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/app-dark.png">
   <img alt="The AgentLore app: the next step from the log on top, open and settled decisions below" src="docs/app-light.png">
 </picture>
 
-**Node.js 20+** · **No external runtime packages** · [MIT](LICENSE)
+## Three clicks
 
-## See where a project stands
+1. **Start a project.** Give it a name and pick where its folder goes. Or open the example and look around.
+2. **Connect your agent.** Claude Code, the Claude app, Codex or Cursor. AgentLore adds one entry to the agent's settings, leaves the rest as it is and keeps a copy of the old file. One click takes the entry out again.
+3. **Work like before.** The agent reads the project when it starts and writes down what it decided. It shows up in the window by itself, and you settle or turn down what is still open.
 
-```bash
-agentlore open
-```
+The installers aren't signed, so Windows and Mac warn you before the first start. [The release page](https://github.com/alithmdev/agentlore/releases/latest) says what that means and how to check a file.
 
-This opens your vault as an app in the browser. The first screen shows where to pick up, what is still open and what is settled. When an agent saves something, it appears by itself. You can write there too, and settle or turn down a proposal with one click.
+No account and no server of ours. The app answers only your own computer, and only with the key in its address. What your agent reads goes to the company behind that agent, like everything else you show it.
 
-It runs on your own computer, answers no other machine, and needs the key in its address. Your Markdown files stay the only copy.
-
-To hand the whole thing to somebody who doesn't use AgentLore, run `agentlore export`. It saves one HTML file they can open and search. Everything in the vault is in that file, so read it before you share it.
+To hand a project to somebody who doesn't use AgentLore, run `agentlore export`. It saves one HTML file they can open and search. Everything in the vault is in that file, so read it before you share it.
 
 ## Try the sample project
 
@@ -37,9 +37,9 @@ Run `agentlore search storage` inside the [sample vault](examples/sample-vault) 
 
 Use `agentlore context` to prepare a short brief for a new session. Your agent needs access to that brief or the vault.
 
-## Install
+## In the terminal
 
-Requires Node.js 20 or newer.
+Everything works without the window too. This way needs Node.js 20 or newer, and no other packages.
 
 ```bash
 git clone https://github.com/alithmdev/agentlore.git
@@ -61,6 +61,8 @@ agentlore decide "Use SQLite for local storage" --why "Zero setup for users, one
 agentlore log --source my-agent --done "Added storage layer" --next "Add export command"
 agentlore search storage
 agentlore context                    # the pack an agent reads at session start
+agentlore open                       # the same vault as a window in your browser
+agentlore connect codex              # or claude, claude-app, cursor
 ```
 
 Real output from the bundled [sample vault](examples/sample-vault):

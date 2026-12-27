@@ -4,9 +4,8 @@
 // lint errors, no search results, missing document), 2 usage error.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { CliError, slugify } from './core.mjs';
-import { listDocs, loadVault, resolveDoc } from './vault.mjs';
+import { findVaultRoot, listDocs, loadVault, resolveDoc } from './vault.mjs';
 import { searchDocs } from './search.mjs';
 import { addDecision, addNote, appendLog, initVault, setDecisionStatus } from './writes.mjs';
 import { buildContext, setupSnippet, vaultStats } from './context.mjs';
@@ -14,10 +13,13 @@ import { backlinks, checkLinks } from './links.mjs';
 import { lintVault } from './lint.mjs';
 import { serveMcp } from './mcp.mjs';
 import { exportPage, openViewer } from './viewer.mjs';
+import { agentStates, connectAgent, disconnectAgent } from './connect.mjs';
+import { recent, remember, rest, wake } from './home.mjs';
+import { VERSION } from './files.mjs';
 
-export const VERSION = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'package.json'), 'utf8')).version;
+export { VERSION };
 
-const BOOL = new Set(['json', 'help', 'version', 'force', 'full', 'strict', 'orphans', 'stdin', 'browser']);
+const BOOL = new Set(['json', 'help', 'version', 'force', 'full', 'strict', 'orphans', 'stdin', 'browser', 'window', 'all', 'keep']);
 const ALIAS = { h: 'help', v: 'version', t: 'tags', n: 'limit', q: 'query', s: 'source' };
 
 export function parseArgs(argv) {
@@ -79,6 +81,7 @@ const HELP = [
   '                                   Append to today\'s journal',
   '',
   'See',
+  '  app                              Open AgentLore: choose or make a project, connect agents',
   '  open [--port N] [--no-browser]   Open the vault as an app in your browser. It updates',
   '                                   while an agent writes and stays on this computer',
   '  export [--out FILE]              Save the vault as one HTML file you can hand to someone',
@@ -98,7 +101,11 @@ const HELP = [
   '  lint [--strict]                  Check frontmatter, links, secrets and more',
   '',
   'Agents',
-  '  mcp                              Run a Model Context Protocol server on stdio',
+  '  connect <claude|claude-app|codex|cursor>',
+  '                                   Add this vault to the settings of an agent',
+  '  disconnect <agent> | --all       Take it out again',
+  '  mcp [--fallback DIR]             Run a Model Context Protocol server on stdio. It uses the',
+  '                                   vault of the current folder, or DIR if there is none',
   '  setup <claude|codex|cursor|mcp|agents-md>',
   '                                   Print config that connects an agent to this vault',
   '',
@@ -193,6 +200,42 @@ const commands = {
     const view = await openViewer(vault, VERSION, { port: opts.port, browser: opts.browser !== false });
     out(opts, { url: view.url, root: vault.root }, 'AgentLore is open at ' + view.url + '\nOnly this computer can reach it. Press Ctrl+C to close it.');
     await view.closed;
+    return 0;
+  },
+
+  async app(_p, opts) {
+    const last = opts.vault ? loadVault(opts.vault) : (() => { const r = recent()[0]; try { return r && r.here ? loadVault(r.root) : null; } catch { return null; } })();
+    if (last) remember(last);
+    wake((id, root) => connectAgent(id, root));
+    const view = await openViewer(last, VERSION, { port: opts.port, browser: opts.browser !== false && !opts.window, app: true, inWindow: !!opts.window });
+    if (opts.window) { // the window of the installed app holds the other end: when it is gone, so are we
+      process.stdin.resume();
+      const stop = () => process.exit(0);
+      process.stdin.on('end', stop).on('close', stop).on('error', stop);
+    }
+    out(opts.window ? { json: false } : opts, { url: view.url }, opts.window ? view.url : 'AgentLore is open at ' + view.url + '\nOnly this computer can reach it. Press Ctrl+C to close it.');
+    await view.closed;
+    return 0;
+  },
+
+  connect(positional, opts) {
+    const vault = getVault(opts);
+    if (!positional[0]) {
+      const list = agentStates();
+      out(opts, list, list.map((a) => a.id.padEnd(11) + (a.connected ? 'connected to ' + (a.vault || 'another start command') : a.found ? 'not connected' : 'not found on this computer')).join('\n') + '\n\nConnect one with: agentlore connect <name>');
+      return 0;
+    }
+    const res = connectAgent(positional[0].toLowerCase(), vault.root);
+    out(opts, res, res.name + ' now uses ' + res.vault + '\n  changed: ' + res.file + '\n  ' + res.again);
+    return 0;
+  },
+
+  disconnect(positional, opts) {
+    const ids = opts.all ? agentStates().filter((a) => a.connected).map((a) => a.id) : positional.slice(0, 1);
+    if (!ids.length && !opts.all) throw new CliError('disconnect needs a name: claude, claude-app, codex, cursor, or --all', 2);
+    if (opts.keep) rest(agentStates());
+    const done = ids.map((id) => disconnectAgent(id.toLowerCase()));
+    out(opts, done, done.length ? done.map((d) => d.name + (d.changed ? ' no longer uses AgentLore' : ' was not connected')).join('\n') : 'No agent was connected.');
     return 0;
   },
 
@@ -300,7 +343,8 @@ const commands = {
   },
 
   async mcp(_p, opts) {
-    const vault = getVault(opts);
+    const own = !opts.vault && opts.fallback ? findVaultRoot() : null;
+    const vault = opts.vault || !opts.fallback ? getVault(opts) : loadVault(own || opts.fallback);
     await serveMcp(vault, VERSION);
     return 0;
   },
