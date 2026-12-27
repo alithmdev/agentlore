@@ -21,7 +21,7 @@ const PATTERNS = [
   ['google api key', /\bAIza[0-9A-Za-z_-]{30,}/],
   ['jwt', /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}/],
   ['absolute home or workspace path', /(\/workspace\/|\/home\/[a-z0-9_-]+\/|\/Users\/[A-Za-z0-9_-]+\/|[A-Z]:\\Users\\)/],
-  ['email address', /\b[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/],
+  ['email address', /\b[A-Za-z0-9._%+-]+@(?!2x\.png\b|users\.noreply\.github\.com)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/],
 ];
 
 function walk(dir, out = []) {
