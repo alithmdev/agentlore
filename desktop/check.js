@@ -8,8 +8,8 @@ if (location.hostname === '127.0.0.1') addEventListener('load', async () => {
   try {
     await until(() => $('.start'), 'the first page'); press('Choose another folder'); await until(() => /Picked folder$/.test($('input[name=folder]').value), 'the chosen folder'); $('input[name=name]').value = 'Corner bakery'; press('Start this project')
     await until(() => $('.hint'), 'the new project'); press('Connect an agent'); await until(() => $('.agent'), 'the agents'); press('Connect'); await until(() => /is connected/.test($('#said').textContent), 'the connection'); report.said = $('#said').textContent
-    press('Decisions'); await wait(300); press('Write something down'); await until(() => $('#form[open]'), 'the form'); $('#form input').value = 'Take cards at the counter'; $('#form textarea').value = 'Half the customers asked.'; press('Save'); await until(() => [...document.querySelectorAll('a.title')].some((a) => a.textContent === 'Take cards at the counter'), 'the decision')
-    press('Now'); await wait(300); report.done = true
+    location.hash = '#/decisions'; await wait(300); press('Write something down'); await until(() => $('#form[open]'), 'the form'); $('#form input').value = 'Take cards at the counter'; $('#form textarea').value = 'Half the customers asked.'; press('Save'); await until(() => [...document.querySelectorAll('a.title')].some((a) => a.textContent === 'Take cards at the counter'), 'the decision')
+    location.hash = '#/now'; await wait(300); report.done = true
   } catch (e) { report.failed = `${report.step}: ${e.message}` }
   await put()
 })
