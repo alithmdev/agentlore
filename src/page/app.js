@@ -4,6 +4,7 @@
   const live = BOOT.live;
   let data = BOOT.data;
   let mark = BOOT.mark;
+  let { home, agents, root } = BOOT; // only the app has these
   let filter = 'all';
   let asked = 0;
   const WORDS = { accepted: 'Settled', proposed: 'Still open', rejected: 'Turned down', superseded: 'Replaced' };
@@ -35,13 +36,13 @@
   const count = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
 
   // A full ring holds, an open ring waits, a crossed ring is over.
-  function ring(status) {
+  function ring(status, name) {
     const NS = 'http://www.w3.org/2000/svg';
     const s = document.createElementNS(NS, 'svg');
     s.setAttribute('viewBox', '0 0 16 16');
     s.setAttribute('class', 'mark ' + status);
     s.setAttribute('role', 'img');
-    s.setAttribute('aria-label', WORDS[status] || status);
+    s.setAttribute('aria-label', name || WORDS[status] || status);
     const add = (tag, a) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); s.append(n); };
     const line = { fill: 'none', stroke: 'currentColor', 'stroke-width': 2 };
     if (status === 'accepted') add('circle', { cx: 8, cy: 8, r: 7, fill: 'currentColor' });
@@ -82,7 +83,9 @@
         el('section', { class: 'pick' }, el('h1', {}, 'Pick up here'),
           el('p', {}, last ? plain(nextOf(last)) : 'No next step is written down yet.'),
           el('div', { class: 'meta' }, last ? ['From the log, ' + shortDay(last.day) + ' at ' + last.time + (last.source ? ', by ' + last.source : '') + '. ', el('a', { href: '#/log' }, 'See the whole log')]
-            : 'Add one with: agentlore log --done "what you did" --next "what comes next"')),
+            : live ? el('button', { type: 'button', on: { click: () => form('log') } }, 'Write down what is done and what comes next') : null)),
+        BOOT.app && !agents.some((a) => a.connected && sameFolder(a.vault)) && el('section', { class: 'hint' }, el('div', {}, el('h2', {}, 'No agent uses this project yet'),
+          el('p', {}, 'Connected, your coding agent reads this when it starts and writes down what it decides.')), el('a', { class: 'go', href: '#/agents' }, 'Connect an agent')),
         el('div', { class: 'two' },
           el('section', {}, el('h2', {}, 'Still open'), rows(open.slice(0, 8).map(decisionRow), 'Nothing is waiting for a decision.')),
           el('section', {}, el('h2', {}, 'Settled'), rows(held.slice(0, 8).map(decisionRow), 'No decision is written down yet. Save the reason next to it, so nobody has to ask again.'),
@@ -106,6 +109,23 @@
       return [el('div', { class: 'head' }, el('h1', {}, 'Problems')), rows(data.problems.map((p) => el('li', {}, el('a', { class: 'title', href: link(p.file) }, p.file + (p.line ? ', line ' + p.line : '')), el('p', { class: p.level === 'error' ? 'wrong' : 'meta' }, p.message))),
         'No broken links, no secrets, nothing missing.')];
     },
+    agents() {
+      const row = (a) => {
+        const mine = a.connected && sameFolder(a.vault);
+        const press = (text, url, main) => el('button', { type: 'button', class: main ? 'main' : null, on: { click: (e) => plug(url, a, e.target) } }, text);
+        return el('li', { class: 'agent' }, ring(mine ? 'accepted' : a.found || a.connected ? 'proposed' : 'rejected', mine ? 'Connected' : 'Not connected'), el('div', {}, el('b', {}, a.name),
+          el('p', { class: a.problem || a.missing ? 'wrong' : 'meta' }, a.problem || (a.missing ? 'Connected to a copy of AgentLore that is gone. Connect it again.'
+            : mine ? 'Uses this project.' : a.connected ? 'Uses another project: ' + (a.vault || 'set up by hand') : a.found ? 'On this computer, not connected.' : 'Not found on this computer.')),
+          (a.found || a.connected) && el('p', { class: 'file' }, a.file)),
+        el('div', { class: 'does' }, !a.problem && (a.found || a.connected) && (!mine || a.missing) && press(a.connected && !a.missing ? 'Use this project' : 'Connect', '/api/connect', true), !a.problem && a.connected && press('Disconnect', '/api/disconnect')));
+      };
+      const { start } = home;
+      return [el('div', { class: 'head' }, el('h1', {}, 'Agents')), el('p', { class: 'lead' }, 'A connected agent reads this project when it starts, looks things up before it asks you, and writes down what it decides and finishes. You see it here a moment later.'),
+        el('ul', { class: 'rows' }, agents.map(row)),
+        el('p', { class: 'meta after' }, 'Connecting adds one entry to the settings file you see above, and the first time a copy of the old file stays next to it. If an agent works in a folder that has its own project in it, it uses that one.'),
+        start && el('details', {}, el('summary', {}, 'Another agent, or by hand'), el('p', { class: 'meta' }, 'Any agent that can use MCP servers works. Give it this:'),
+          el('pre', { tabindex: 0 }, el('code', {}, JSON.stringify({ mcpServers: { agentlore: { command: start.command, args: [...start.args, 'mcp', '--fallback', root] } } }, null, 2))))];
+    },
     doc(path) {
       const d = data.docs.find((x) => x.path === path);
       if (!d) return [el('h1', {}, 'This document is gone'), none('It was moved, renamed or deleted: ' + path)];
@@ -123,9 +143,63 @@
     },
   };
 
+  // ---- the app: choosing a project
+  const sameFolder = (dir) => !!dir && !!root && dir.toLowerCase() === root.toLowerCase();
+  let picked = () => {};
+  window.agentlorePicked = (dir) => { if (typeof dir === 'string' && dir) picked(dir); }; // the window of the app calls this
+  function pick(then) { picked = then; location.href = 'https://pick.agentlore.invalid/'; }
+  async function go(url, body, button) {
+    if (button) button.disabled = true;
+    try {
+      const out = await call(url, body);
+      $('find').value = '';
+      $('said').textContent = '';
+      if (url !== '/api/forget') history.replaceState(null, '', '#/now');
+      take(out);
+      if (url !== '/api/forget') { scrollTo(0, 0); main.focus({ preventScroll: true }); }
+      return true;
+    } catch (e) { if (button) button.disabled = false; return e.message; }
+  }
+  async function plug(url, a, button) {
+    button.disabled = true;
+    try {
+      const out = await call(url, { agent: a.id });
+      take(out);
+      say(url === '/api/connect' ? out.saved.name + ' is connected. ' + out.saved.again : out.saved.name + ' is no longer connected.');
+      main.focus({ preventScroll: true });
+    } catch (e) { say(e.message); button.disabled = false; }
+  }
+  function start() {
+    const wrong = el('p', { class: 'wrong', role: 'alert' });
+    const tell = (r) => { wrong.textContent = r === true ? '' : r; };
+    const sep = home.suggested.includes('\\') ? '\\' : '/';
+    const name = el('input', { name: 'name', required: true, autocomplete: 'off', placeholder: 'My project' });
+    const folder = el('input', { name: 'folder', required: true, autocomplete: 'off', spellcheck: 'false', value: home.suggested + sep });
+    let own = false; // once the person chose a folder, the name no longer changes it
+    name.addEventListener('input', () => { if (!own) folder.value = home.suggested + sep + name.value.trim().replace(/[<>:"/\\|?*\u0000-\u001f]/g, '').replace(/[. ]+$/, ''); });
+    folder.addEventListener('input', () => { own = true; });
+    const make = el('button', { class: 'main' }, 'Start this project');
+    const old = el('input', { 'aria-label': 'Folder of the project', autocomplete: 'off', spellcheck: 'false', placeholder: home.suggested + sep + 'My project' });
+    const list = home.recent;
+    return [el('div', { class: 'start' },
+      el('section', {}, el('h1', {}, 'Decide it once'), el('p', { class: 'lead' }, 'AgentLore keeps what a project has decided, learned and finished. You read it here. Your coding agent reads it too, and adds to it while it works.'),
+        el('p', { class: 'meta' }, 'It is a folder of plain text files on this computer. No account, nothing is sent anywhere.'),
+        !list.length && el('figure', { class: 'sample' }, el('figcaption', { class: 'meta' }, 'What it keeps, for example'), el('ul', { class: 'rows' }, [['accepted', 'Take cards at the counter', 'Half the customers asked for it in one month.'], ['proposed', 'Deliver on Saturdays', 'Waits until there is a second driver.'], ['superseded', 'Cash only', 'Replaced by "Take cards at the counter".']]
+          .map(([s, t, why]) => el('li', { class: s }, el('div', { class: 'row' }, ring(s), el('div', {}, el('b', {}, t), el('p', {}, why))))))),
+        list.length > 0 && el('div', { class: 'known' }, el('h2', {}, 'Your projects'), el('ul', { class: 'rows' }, list.map((r) => el('li', { class: 'agent' }, ring(r.here ? 'accepted' : 'rejected', r.here ? 'Here' : 'Not found'),
+          el('div', {}, r.here ? el('button', { type: 'button', class: 'plain', on: { click: async (e) => tell(await go('/api/open', { folder: r.root }, e.target)) } }, r.name) : el('b', {}, r.name), el('p', { class: 'file' }, r.here ? r.root : 'Not there any more: ' + r.root)),
+          el('div', { class: 'does' }, el('button', { type: 'button', 'aria-label': 'Take ' + r.name + ' off this list', title: 'Takes it off this list. The files stay.', on: { click: async (e) => tell(await go('/api/forget', { folder: r.root }, e.target)) } }, 'Take off the list'))))))),
+      el('section', { class: 'card' }, el('h2', {}, 'A new project'), el('form', { on: { submit: async (e) => { e.preventDefault(); tell(await go('/api/new', { name: name.value, folder: folder.value }, make)); } } },
+        el('label', {}, 'Name', name), el('label', {}, 'Folder for its files', folder), BOOT.inWindow && el('button', { type: 'button', on: { click: () => pick((dir) => { own = true; folder.value = dir; }) } }, 'Choose another folder'), wrong, make),
+      el('div', { class: 'or' }, el('h2', {}, 'Already have one?'), BOOT.inWindow ? el('button', { type: 'button', on: { click: () => pick(async (dir) => tell(await go('/api/open', { folder: dir }))) } }, 'Open its folder')
+        : el('form', { class: 'line', on: { submit: async (e) => { e.preventDefault(); tell(await go('/api/open', { folder: old.value })); } } }, old, el('button', {}, 'Open')),
+      el('h2', {}, 'Just looking?'), el('button', { type: 'button', on: { click: async (e) => tell(await go('/api/example', {}, e.target)) } }, 'Open an example project'))))];
+  }
+
   function drawNav(at) {
     const items = [['now', 'Now', ''], ['decisions', 'Decisions', decisions().length], ['notes', 'Notes', others().length], ['log', 'Log', data.entries.length]];
     if (live) items.push(['problems', 'Problems', data.problems.length]);
+    if (BOOT.app) items.push(['agents', 'Agents', agents.filter((a) => a.connected && sameFolder(a.vault)).length]);
     $('nav').replaceChildren(...items.map(([id, name, n]) => el('a', { href: '#/' + id, 'aria-current': at === id ? 'page' : null, class: id === 'problems' && n ? 'bad' : null }, name, el('span', {}, String(n)))));
     $('name').textContent = data.name;
   }
@@ -134,9 +208,11 @@
     const [, view = 'now', arg = ''] = location.hash.split('/');
     let path = arg;
     try { path = decodeURIComponent(arg); } catch { /* keep as written */ }
-    return Object.hasOwn(views, view) ? [view, path] : ['now', ''];
+    return Object.hasOwn(views, view) && (BOOT.app || view !== 'agents') ? [view, path] : ['now', ''];
   }
   function draw() {
+    document.body.classList.toggle('bare', !data);
+    if (!data) { main.replaceChildren(...start()); document.title = 'AgentLore'; return; }
     const [view, arg] = place();
     drawNav(view);
     main.replaceChildren(...views[view](arg).flat(9).filter(Boolean));
@@ -176,7 +252,7 @@
   }
   let hush;
   function say(text) { $('said').textContent = text; clearTimeout(hush); hush = setTimeout(() => { $('said').textContent = ''; }, 4500); }
-  function take(out) { data = out.data; mark = out.mark; $('find').value.trim() ? search() : draw(); }
+  function take(out) { ({ data, mark } = out); if (BOOT.app) ({ home, agents, root } = out); $('find').value.trim() ? search() : draw(); }
 
   async function change(d, status) {
     try { take(await call('/api/mark', { path: d.path, status })); say(WORDS[status] + ': ' + d.title); main.focus({ preventScroll: true }); } catch (e) { say(e.message); draw(); }
@@ -224,23 +300,24 @@
   addEventListener('keydown', (e) => {
     const busy = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || $('form').open;
     if (e.key === 'Escape' && document.activeElement === $('find')) { $('find').value = ''; asked++; draw(); }
-    if (busy || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (busy || !data || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === '/') { e.preventDefault(); $('find').focus(); }
-    if (e.key === 'n' && live) { e.preventDefault(); form('decide'); }
+    if (e.key === 'n' && live && data) { e.preventDefault(); form('decide'); }
   });
 
   if (live) {
     $('write').hidden = false;
     $('write').addEventListener('click', () => form('decide'));
+    if (BOOT.app) { $('other').hidden = false; $('other').addEventListener('click', () => go('/api/close', {})); }
     let on = true;
     const look = async () => {
       if (!document.hidden) {
         try {
           const now = await call('/api/mark');
-          if (now.mark !== mark && !$('form').open && document.activeElement.tagName !== 'SELECT') take(await call('/api/data'));
+          if (data && now.mark !== mark && !$('form').open && document.activeElement.tagName !== 'SELECT') take(await call('/api/data'));
           on = true;
         } catch { on = false; }
-        $('state').textContent = on ? 'Live. Follows your files.' : 'Closed. Run agentlore open again.';
+        $('state').textContent = on ? 'Live. Follows your files.' : BOOT.app ? 'Closed. Open AgentLore again.' : 'Closed. Run agentlore open again.';
       }
       setTimeout(look, 1500);
     };

@@ -5,17 +5,16 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { CliError, stripMarkdown } from './core.mjs';
 import { listDocs, redactSecrets } from './vault.mjs';
 import { extractLinks, linkResolver } from './links.mjs';
 import { lintVault } from './lint.mjs';
 import { renderMarkdown } from './markdown.mjs';
 import { searchDocs } from './search.mjs';
+import { pageFile } from './files.mjs';
+import { agentStates, connectAgent, disconnectAgent, starter } from './connect.mjs';
+import { exampleFolder, forget, newFolder, openFolder, recent, remember, suggested } from './home.mjs';
 import { addDecision, addNote, appendLog, setDecisionStatus } from './writes.mjs';
-
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const read = (name) => fs.readFileSync(path.join(HERE, 'page', name), 'utf8');
 
 /** Journal files hold one "## 14:20 source" block per entry, with "- **Done:** text" lines. */
 export function journalEntries(doc) {
@@ -72,8 +71,8 @@ function page(boot, nonce) {
   // "<" is written as an escape, so nothing in a document can end the script tag.
   const json = JSON.stringify(boot).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   const policy = "default-src 'none'; style-src 'nonce-" + nonce + "'; script-src 'nonce-" + nonce + "'; connect-src " + (boot.live ? "'self'" : "'none'") + "; base-uri 'none'; form-action 'none'";
-  const fill = { POLICY: policy, NONCE: nonce, STYLE: read('style.css'), SCRIPT: read('app.js'), BOOT: json };
-  return read('page.html').replace(/%%(POLICY|NONCE|STYLE|SCRIPT|BOOT)%%/g, (_, k) => fill[k]);
+  const fill = { POLICY: policy, NONCE: nonce, STYLE: pageFile('style.css'), SCRIPT: pageFile('app.js'), BOOT: json };
+  return pageFile('page.html').replace(/%%(POLICY|NONCE|STYLE|SCRIPT|BOOT)%%/g, (_, k) => fill[k]);
 }
 
 const newNonce = () => crypto.randomBytes(16).toString('base64');
@@ -119,17 +118,40 @@ const WRITES = {
   '/api/mark': (vault, b) => setDecisionStatus(vault, b.path, b.status),
 };
 
+/** What the app shows when no vault is open, and what its "Agents" page needs. */
+const homeData = (where) => {
+  let start = null;
+  try { start = starter(); } catch { /* it still runs from the download: connecting says what to do */ }
+  return { recent: recent(where), suggested: suggested(where), start };
+};
+
+// Only the app has these: they open and make vaults and change the settings of agents.
+const APP = {
+  '/api/open': (b, where) => ({ vault: openFolder(b.folder) }),
+  '/api/new': (b, where) => ({ vault: newFolder(b.folder, b.name) }),
+  '/api/example': (b, where) => ({ vault: exampleFolder(where) }),
+  '/api/close': () => ({ vault: null }),
+  '/api/forget': (b, where) => { forget(b.folder, where); return {}; },
+  '/api/connect': (b, where, vault) => ({ saved: connectAgent(b.agent, vault.root, where) }),
+  '/api/disconnect': (b, where) => ({ saved: disconnectAgent(b.agent, where) }),
+};
+
 /**
  * Serve the vault on this computer only. Each start gets its own random key: the address
  * carries it, and every request without it is refused, also from other pages in the browser.
  */
-export function createViewer(vault, version) {
+export function createViewer(vault, version, { app = false, inWindow = false, where = {} } = {}) {
   const key = crypto.randomBytes(18).toString('base64url');
   const same = (given) => {
     const a = Buffer.from(String(given || ''));
     const b = Buffer.from(key);
     return a.length === b.length && crypto.timingSafeEqual(a, b);
   };
+  // Everything the page needs to draw itself, with or without an open vault.
+  const all = () => ({
+    mark: vault ? signature(vault) : '', data: vault ? viewData(vault) : null,
+    ...(app ? { home: homeData(where), agents: agentStates(where), root: vault ? vault.root : null } : {}),
+  });
   const server = http.createServer((req, res) => {
     const send = (code, type, body, extra = {}) => {
       res.writeHead(code, {
@@ -146,16 +168,18 @@ export function createViewer(vault, version) {
       const url = new URL(req.url, 'http://127.0.0.1');
       if (req.method === 'GET' && url.pathname === '/') {
         if (!same(url.searchParams.get('key'))) return send(403, 'text/plain', 'This address needs its key. Use the full link that "agentlore open" printed.');
-        return send(200, 'text/html', page({ live: true, version, key, mark: signature(vault), data: viewData(vault) }, newNonce()));
+        return send(200, 'text/html', page({ live: true, app, inWindow, version, key, ...all() }, newNonce()));
       }
       if (!same(req.headers['x-agentlore-key'])) return json(403, { error: 'wrong key' });
-      if (req.method === 'GET' && url.pathname === '/api/mark') return json(200, { mark: signature(vault) });
-      if (req.method === 'GET' && url.pathname === '/api/data') return json(200, { mark: signature(vault), data: viewData(vault) });
+      if (req.method === 'GET' && url.pathname === '/api/mark') return json(200, { mark: vault ? signature(vault) : '' });
+      if (req.method === 'GET' && url.pathname === '/api/data') return json(200, all());
       if (req.method === 'GET' && url.pathname === '/api/search') {
+        if (!vault) return json(200, { hits: [] });
         return json(200, { hits: searchDocs(listDocs(vault), url.searchParams.get('q') || '', { limit: 40 }).map((h) => ({ path: h.doc.path, snippet: h.snippet })) });
       }
       const write = req.method === 'POST' && Object.hasOwn(WRITES, url.pathname) && WRITES[url.pathname];
-      if (!write) return json(404, { error: 'not found' });
+      const act = app && req.method === 'POST' && Object.hasOwn(APP, url.pathname) && APP[url.pathname];
+      if (!write && !act) return json(404, { error: 'not found' });
       if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) return json(415, { error: 'send JSON' });
       const chunks = [];
       let size = 0;
@@ -169,7 +193,11 @@ export function createViewer(vault, version) {
         try {
           const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
           if (!body || typeof body !== 'object' || Array.isArray(body)) throw new CliError('send an object', 2);
-          json(200, { saved: write(vault, body), mark: signature(vault), data: viewData(vault) });
+          if (!vault && (write || url.pathname === '/api/connect')) throw new CliError('Open a project first.', 2);
+          if (write) return json(200, { saved: write(vault, body), ...all() });
+          const done = act(body, where, vault);
+          if ('vault' in done) { vault = done.vault; if (vault) remember(vault, where); }
+          json(200, { saved: done.saved, ...all() });
         } catch (err) { json(400, { error: err.message }); }
       });
     } catch (err) {
@@ -187,10 +215,10 @@ function showInBrowser(url) {
   child.unref();
 }
 
-export async function openViewer(vault, version, { port = 0, browser = true } = {}) {
+export async function openViewer(vault, version, { port = 0, browser = true, ...rest } = {}) {
   const wanted = Number(port);
   if (!Number.isInteger(wanted) || wanted < 0 || wanted > 65535) throw new CliError('--port needs a number from 0 to 65535', 2);
-  const { server, key } = createViewer(vault, version);
+  const { server, key } = createViewer(vault, version, rest);
   await new Promise((done, fail) => {
     server.once('error', (err) => fail(err.code === 'EADDRINUSE' ? new CliError('port ' + wanted + ' is in use, leave --port out to get a free one', 1) : err));
     server.listen(wanted, '127.0.0.1', done);

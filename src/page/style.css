@@ -90,6 +90,38 @@ dialog .end{display:flex;justify-content:end;gap:8px}
 .wrong:empty{display:none}
 #said{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--ground);padding:10px 16px;border-radius:8px;max-width:calc(100vw - 32px)}
 #said:empty{display:none}
+.rail button.plain{display:block;margin:4px 10px 0;color:var(--soft);font-size:13px}
+button.plain{min-height:0;padding:0;border:0;background:none;color:var(--link);text-decoration:underline;text-underline-offset:.18em;text-align:left}
+.lead{font:18px/1.5 var(--read);max-width:56ch;margin-bottom:22px;text-wrap:pretty}
+.hint{display:flex;justify-content:space-between;align-items:center;gap:14px 28px;flex-wrap:wrap;margin:-14px 0 46px;padding:18px 20px;background:var(--pick);border-radius:12px}
+.hint p{color:var(--soft);max-width:60ch}
+.go{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;background:var(--held);color:var(--on);font-weight:600;text-decoration:none}
+.agent{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:start}
+.agent .does{margin:0;flex-wrap:wrap;justify-content:end}
+.agent .plain{font-weight:600}
+.file{color:var(--soft);font:12.5px/1.5 var(--mono);overflow-wrap:anywhere}
+.after{margin:16px 0 26px;max-width:70ch}
+summary{cursor:pointer;min-height:32px}
+details pre{margin-top:10px}
+.bare .rail{display:none}
+.bare .app{display:block}
+.bare main{max-width:1140px;margin:auto;padding-top:clamp(28px,9vh,96px)}
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:48px clamp(32px,6vw,88px);align-items:start}
+.start h1{font-size:clamp(38px,5.4vw,64px);line-height:1.04;letter-spacing:-.015em;margin-bottom:20px}
+.start .lead{font-size:20px}
+.known{margin-top:40px}
+.sample{margin:44px 0 0;max-width:480px}
+.sample .superseded b{text-decoration:line-through;font-weight:400;color:var(--gone)}
+.known .does button{border-color:transparent;background:none;color:var(--soft)}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:26px}
+.card form{display:grid;gap:14px;margin-top:14px}
+.card label{display:grid;gap:5px;font-weight:600}
+.card input{width:100%;min-height:42px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--ground);font-weight:400}
+.card h2{font-size:17px}
+.or{display:grid;gap:10px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.or h2{font-size:15px}
+.or h2:nth-of-type(2){margin-top:10px}
+.card .line{display:flex;gap:8px;margin:0}
 @media (max-width:860px){
 .app{display:block}
 .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 16px 12px;gap:12px}
@@ -101,6 +133,8 @@ nav a{gap:7px;min-height:44px;white-space:nowrap}
 .find input,button,.does button,.tabs button{min-height:44px}
 input,textarea,select{font-size:16px!important}
 main{padding-top:28px}
-.two,.doc{grid-template-columns:minmax(0,1fr);gap:34px}
+.two,.doc,.start{grid-template-columns:minmax(0,1fr);gap:34px}
+.agent{grid-template-columns:20px minmax(0,1fr)}.agent .does{grid-column:2;justify-content:start}
+.rail button.plain{margin:0;min-height:44px}
 }
 @media print{.rail,.does,.tabs{display:none}.app{display:block}main{padding:0}}
