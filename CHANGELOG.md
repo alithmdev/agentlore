@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## 0.3.0 (2026-12-28)
+## [0.3.0] - 2026-12-28
 
 - AgentLore is an app you download and install, for Windows, Mac and Linux. It needs nothing else, no Node and no terminal.
 - A first page: start a project, open one you have, or look around in an example. It remembers your projects.
