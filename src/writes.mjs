@@ -1,8 +1,8 @@
 // Commands that create content: init, note, decide, log, and journal.
 import fs from 'node:fs';
 import path from 'node:path';
-import { CliError, isoLocal, ymd, hhmm, slugify, stringifyFrontmatter, writeNewFile } from './core.mjs';
-import { DEFAULT_CONFIG, META_DIR, CONFIG_FILE, listDocs, redactSecrets, relPath, safeJoin } from './vault.mjs';
+import { CliError, isoLocal, ymd, hhmm, slugify, stringifyFrontmatter, writeFileAtomic, writeNewFile } from './core.mjs';
+import { DEFAULT_CONFIG, META_DIR, CONFIG_FILE, listDocs, redactSecrets, relPath, resolveDoc, safeJoin } from './vault.mjs';
 
 const INSTRUCTIONS = `# Agent instructions
 
@@ -106,6 +106,38 @@ function nextDecisionNumber(vault) {
 
 export const DECISION_STATUSES = ['proposed', 'accepted', 'rejected', 'superseded'];
 
+/** Find a decision by path, number, file name or title. */
+export function findDecision(vault, ref, docs = listDocs(vault)) {
+  const decisions = docs.filter((d) => d.kind === 'decision');
+  const want = String(ref ?? '').trim().replace(/^\[\[|\]\]$/g, '');
+  if (!want) return null;
+  if (/^\d{1,6}$/.test(want)) {
+    return decisions.find((d) => parseInt((/^(\d{1,6})-/.exec(path.basename(d.path)) || [])[1], 10) === parseInt(want, 10)) || null;
+  }
+  return resolveDoc(vault, want, decisions);
+}
+
+/** Change only the status line of a decision. The rest of the file stays byte for byte. */
+export function setDecisionStatus(vault, ref, status, docs = listDocs(vault)) {
+  status = String(status ?? '').toLowerCase();
+  if (!DECISION_STATUSES.includes(status)) throw new CliError('status must be one of: ' + DECISION_STATUSES.join(', '), 2);
+  const doc = findDecision(vault, ref, docs);
+  if (!doc) throw new CliError('no decision matches "' + ref + '"', 1);
+  const before = String(doc.data.status || 'accepted').toLowerCase();
+  if (before === status && doc.data.status) return { path: doc.path, title: doc.title, before, status, changed: false };
+  const eol = doc.text.includes('\r\n') ? '\r\n' : '\n';
+  const block = /^(\uFEFF?---[ \t]*\r?\n)([\s\S]*?\r?\n)?(---[ \t]*(?:\r?\n|$))/.exec(doc.text);
+  let text;
+  if (!block) text = '---' + eol + 'type: decision' + eol + 'status: ' + status + eol + '---' + eol + doc.text;
+  else {
+    const inner = block[2] || '';
+    const next = /^status[ \t]*:.*$/m.test(inner) ? inner.replace(/^status[ \t]*:[^\r\n]*/m, 'status: ' + status) : inner + 'status: ' + status + eol;
+    text = block[1] + next + block[3] + doc.text.slice(block[0].length);
+  }
+  writeFileAtomic(doc.abs, text);
+  return { path: doc.path, title: doc.title, before, status, changed: true };
+}
+
 export function addDecision(vault, { title, decision = '', why = '', alternatives = '', status = 'accepted', tags, source, supersedes } = {}) {
   if (!title || !String(title).trim()) throw new CliError('decision needs a title: agentlore decide "<title>" --why "<reason>"', 2);
   status = String(status).toLowerCase();
@@ -116,6 +148,8 @@ export function addDecision(vault, { title, decision = '', why = '', alternative
   const src = clean(source);
   const sup = clean(supersedes);
   const now = new Date();
+  // Only a decision that holds replaces the old one. A proposal leaves it in force.
+  const old = sup.text && status === 'accepted' ? findDecision(vault, sup.text) : null;
   const n = nextDecisionNumber(vault);
   const id = String(n).padStart(4, '0');
   const fm = stringifyFrontmatter({
@@ -129,7 +163,8 @@ export function addDecision(vault, { title, decision = '', why = '', alternative
   if (sup.text) body += '\nSupersedes: [[' + sup.text + ']]\n';
   const file = path.join(safeJoin(vault, vault.config.folders.decisions), id + '-' + slugify(t.text) + '.md');
   const written = writeNewFile(file, fm + body);
-  return { path: relPath(vault, written), id, title: t.text, status, redacted: [t, ...parts, g, src, sup].reduce((s, p) => s + p.count, 0) };
+  const replaced = old ? setDecisionStatus(vault, old.path, 'superseded').path : undefined;
+  return { path: relPath(vault, written), id, title: t.text, status, replaced, redacted: [t, ...parts, g, src, sup].reduce((s, p) => s + p.count, 0) };
 }
 
 export function appendLog(vault, { source = 'unknown', done, why, evidence, next, project } = {}) {
