@@ -161,7 +161,9 @@ test('list: a proposal that waits for a yes can be read with the key, and only w
     assert.equal(docs.find((d) => d.path === 'decisions/0001-wait.md').status, 'proposed');
     assert.match((await note('decisions/0001-wait.md', project)).json.html, /narwhal/);
     assert.equal((await ask('/api/doc?path=decisions%2F0001-wait.md&project=' + project, { headers: { 'x-agentlore-key': 'no' } })).code, 403);
-    assert.equal((await post('/api/mark', { path: 'decisions/0001-wait.md', status: 'rejected' })).json.data.docs.find((d) => d.kind === 'decision').status, 'rejected');
+    const marked = await post('/api/mark', { path: 'decisions/0001-wait.md', status: 'rejected' });
+    assert.equal(marked.code, 200, marked.text);
+    assert.equal(marked.json.data.docs.find((d) => d.kind === 'decision').status, 'rejected');
   });
 });
 

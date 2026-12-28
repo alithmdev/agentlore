@@ -45,11 +45,27 @@ export function readJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; }
 }
 
+/**
+ * Puts a finished file in the place of another one. Windows refuses that while a virus scanner or a sync
+ * program has the old one open, mostly for a few milliseconds, so it tries again for about two seconds.
+ * If it never works, or the old file was changed while we waited, it stays as it is and the new one is taken away.
+ */
+export function replaceFile(tmp, file) {
+  const stamp = () => { try { const s = fs.statSync(file); return s.mtimeMs + ' ' + s.size; } catch { return ''; } };
+  const before = stamp();
+  for (let wait = 10, waited = 0; ; waited += wait, wait = Math.min(wait * 2, 250)) {
+    try { return fs.renameSync(tmp, file); } catch (err) {
+      if (!['EPERM', 'EACCES', 'EBUSY'].includes(err.code) || waited > 2000 || stamp() !== before) { fs.rmSync(tmp, { force: true }); throw err; }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, wait);
+    }
+  }
+}
+
 export function writeFileAtomic(file, text) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const tmp = file + '.' + process.pid + '.tmp';
   fs.writeFileSync(tmp, text);
-  fs.renameSync(tmp, file);
+  replaceFile(tmp, file);
 }
 
 /** Write a new file, never overwriting. Adds -2, -3 ... to the name on collision. */

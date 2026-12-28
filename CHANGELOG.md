@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - A big project opens much faster and takes less memory. The app now sends the list first, and the full text of a note when you open it.
 - If a text takes a moment, the page says it is loading. If it does not arrive, it says so and has a button to try again.
+- A note that a virus scanner or a sync program has open for a moment is now saved. Before, Windows refused about one save in 750 on our laptop, and a stray file stayed behind.
 - On opening a project, the number next to "Problems" shows a moment after the list.
 - A saved copy from `agentlore export` still has every text in it. What your agent reads is the same as before.
 
