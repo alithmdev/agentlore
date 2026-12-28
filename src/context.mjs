@@ -2,8 +2,8 @@
 // plus ready-to-paste config snippets for popular agent tools.
 import fs from 'node:fs';
 import path from 'node:path';
-import { estimateTokens, isoLocal, stripMarkdown } from './core.mjs';
-import { listDocs } from './vault.mjs';
+import { estimateTokens, isoLocal } from './core.mjs';
+import { listDocs, once, plainText } from './vault.mjs';
 import { searchDocs } from './search.mjs';
 import { recentJournal } from './writes.mjs';
 
@@ -109,7 +109,7 @@ export function vaultStats(vault, docs = listDocs(vault)) {
     bytes += d.size;
     for (const t of d.tags) tags[t] = (tags[t] || 0) + 1;
   }
-  const words = docs.reduce((s, d) => s + stripMarkdown(d.body).split(/\s+/).filter(Boolean).length, 0);
+  const words = docs.reduce((s, d) => s + once(d, 'wordCount', (x) => plainText(x).split(' ').filter(Boolean).length), 0);
   return {
     name: vault.config.name,
     root: vault.root,

@@ -1,6 +1,6 @@
 // Vault health checks: frontmatter, links, secrets, size, duplicates.
 import { checkLinks } from './links.mjs';
-import { redactSecrets } from './vault.mjs';
+import { once, redactSecrets } from './vault.mjs';
 
 const KNOWN_TYPES = new Set(['note', 'decision', 'journal', 'doc', 'rule', 'index']);
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
@@ -20,7 +20,7 @@ export function lintVault(vault, docs, { maxBytes = 512 * 1024 } = {}) {
     }
     if (d.size > maxBytes) add('warn', d.path, 'size', 'file is ' + Math.round(d.size / 1024) + ' KB; consider splitting it');
     if (!d.body.trim()) add('warn', d.path, 'empty', 'document has no content');
-    const secrets = redactSecrets(d.text).count;
+    const secrets = once(d, 'secrets', (x) => redactSecrets(x.text).count);
     if (secrets) add('error', d.path, 'secret', secrets + ' possible secret(s) found; remove or rotate them');
   }
 

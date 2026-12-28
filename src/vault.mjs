@@ -1,7 +1,7 @@
 // Vault discovery, configuration, document loading, and secret redaction.
 import fs from 'node:fs';
 import path from 'node:path';
-import { CliError, asList, parseFrontmatter, readJson, toPosix } from './core.mjs';
+import { CliError, asList, parseFrontmatter, readJson, stripMarkdown, toPosix } from './core.mjs';
 
 export const META_DIR = '.agentlore';
 export const CONFIG_FILE = 'config.json';
@@ -59,14 +59,15 @@ export function safeJoin(vault, rel) {
   return abs;
 }
 
-function walk(dir, ignore, out) {
+/** Collects [file, path in the vault] of every note below dir. */
+function walk(dir, under, ignore, out) {
   let entries;
   try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return out; }
+  const before = dir.endsWith(path.sep) ? dir : dir + path.sep; // path.join is slow for thousands of names
   for (const e of entries) {
     if (ignore.has(e.name)) continue;
-    const full = path.join(dir, e.name);
-    if (e.isDirectory()) walk(full, ignore, out);
-    else if (e.isFile() && /\.(md|markdown)$/i.test(e.name)) out.push(full);
+    if (e.isDirectory()) walk(before + e.name, under + e.name + '/', ignore, out);
+    else if (e.isFile() && /\.(md|markdown)$/i.test(e.name)) out.push([before + e.name, under + e.name]);
   }
   return out;
 }
@@ -80,11 +81,8 @@ export function kindOf(vault, rel, data) {
   return 'doc';
 }
 
-export function loadDoc(vault, abs) {
-  const text = fs.readFileSync(abs, 'utf8');
+function parseDoc(vault, abs, rel, stat, text) {
   const { data, body, hasFrontmatter } = parseFrontmatter(text);
-  const rel = relPath(vault, abs);
-  const stat = fs.statSync(abs);
   const h1 = /^#\s+(.+)$/m.exec(body);
   const title = (data.title && String(data.title)) || (h1 && h1[1].trim()) || path.basename(rel).replace(/\.(md|markdown)$/i, '');
   return {
@@ -102,11 +100,95 @@ export function loadDoc(vault, abs) {
   };
 }
 
+/** Reads the file itself, now. */
+export function loadDoc(vault, abs) {
+  const stat = fs.statSync(abs);
+  return parseDoc(vault, abs, relPath(vault, abs), stat, fs.readFileSync(abs, 'utf8'));
+}
+
+// ---------- notes kept in memory ----------
+// A note is used again while its file is the very same: size, time of change (mtime), time of any
+// change to the file record (ctime, which no program can set back) and file number.
+
+/**
+ * chars: how much text the kept notes may hold together, with what was made from them. About 200 MB.
+ * settle: a file changed this short a time before it was read is read again at the next look, because
+ *   a second write in the same tick of the clock could leave size and times as they were.
+ */
+export const KEEP = { chars: 200e6, settle: 3000 };
+const stores = new Map(); // vault folder -> Map(file -> { doc, ctime, ino, settled }), the last one looked at comes last
+const made = new WeakMap(); // note -> Map(name -> work done from it)
+
+/** Do work that depends only on one note once. Only kept notes are frozen, so only they can't change. */
+export function once(doc, name, make) {
+  if (!Object.isFrozen(doc)) return make(doc);
+  let work = made.get(doc);
+  if (!work) made.set(doc, (work = new Map()));
+  if (!work.has(name)) work.set(name, make(doc));
+  return work.get(name);
+}
+
+/** The body of a note without Markdown marks, on one line. */
+export const plainText = (doc) => once(doc, 'plain', (d) => stripMarkdown(d.body));
+
+function weight(doc) {
+  let n = doc.text.length;
+  for (const v of made.get(doc)?.values() ?? []) {
+    if (typeof v === 'string') n += v.length;
+    else for (const x of Object.values(v ?? {})) if (typeof x === 'string') n += x.length;
+  }
+  return n;
+}
+
+function freeze(doc) {
+  for (const v of Object.values(doc.data)) Object.freeze(v);
+  Object.freeze(doc.data);
+  Object.freeze(doc.tags);
+  return Object.freeze(doc);
+}
+
+/** The note as it is now, or null when the file is gone. "had" is what was kept for this file. */
+function look(vault, abs, rel, had) {
+  try {
+    const s = fs.statSync(abs);
+    const same = had && had.doc.size === s.size && had.doc.mtime === s.mtimeMs && had.ctime === s.ctimeMs && had.ino === s.ino;
+    if (!same || !had.settled) {
+      const settled = Date.now() - Math.max(s.mtimeMs, s.ctimeMs) > KEEP.settle;
+      const text = fs.readFileSync(abs, 'utf8');
+      if (!same || text !== had.doc.text) return { doc: freeze(parseDoc(vault, abs, rel, s, text)), ctime: s.ctimeMs, ino: s.ino, settled };
+      had.settled = settled;
+    }
+    // The kind also depends on the settings of the vault.
+    const kind = kindOf(vault, rel, had.doc.data);
+    if (kind !== had.doc.kind) had.doc = Object.freeze({ ...had.doc, kind });
+    return had;
+  } catch (err) {
+    if (err.code === 'ENOENT') return null;
+    throw err;
+  }
+}
+
+/** Every note of the vault, as it is on the disk now. The notes are frozen: copy one to change it. */
 export function listDocs(vault) {
-  const ignore = new Set(vault.config.ignore);
-  return walk(vault.root, ignore, [])
-    .map((abs) => loadDoc(vault, abs))
-    .sort((a, b) => a.path.localeCompare(b.path));
+  const before = stores.get(vault.root);
+  stores.delete(vault.root);
+  const now = new Map();
+  const docs = [];
+  let room = KEEP.chars;
+  for (const [abs, rel] of walk(vault.root, '', new Set(vault.config.ignore), [])) {
+    const found = look(vault, abs, rel, before?.get(abs));
+    if (!found) continue;
+    docs.push(found.doc);
+    const size = weight(found.doc);
+    if (size <= room) { now.set(abs, found); room -= size; }
+  }
+  // Other vaults stay as long as there is room, the one looked at longest ago goes first.
+  for (const [root, store] of [...stores].reverse()) {
+    for (const { doc } of store.values()) room -= weight(doc);
+    if (room < 0) stores.delete(root);
+  }
+  stores.set(vault.root, now);
+  return docs.sort((a, b) => a.path.localeCompare(b.path));
 }
 
 /** Find a doc by vault path, path without .md, file stem, or exact title (case-insensitive). */

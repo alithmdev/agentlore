@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CliError } from './core.mjs';
 import { INSTALLED } from './files.mjs';
+import { scanToml } from './toml.mjs';
 
 const NAME = 'agentlore';
 export const COPY_END = '.before-agentlore';
@@ -48,17 +49,17 @@ const indentOf = (text) => (/^\{\r?\n([ \t]+)/.exec(text.replace(/^\uFEFF/, ''))
 
 // ---- TOML settings: only our own block is ever touched
 const HEAD = /^\s*\[\s*mcp_servers\s*\.\s*(?:agentlore|"agentlore"|'agentlore')\s*(?:\.[^\]]*)?\]\s*(?:#.*)?$/;
-function tomlParts(text) {
+function tomlParts(text, file) {
+  const { headers, damaged } = scanToml(text);
+  if (damaged) throw new CliError(file + ' has something in it that AgentLore can\'t read (line ' + damaged + '), so it was left alone.', 1);
   const eol = text.includes('\r\n') ? '\r\n' : '\n';
   const keep = [];
   const ours = [];
   let inside = false;
-  let quote = null; // inside a text of several lines a "[" at the start is no header
-  for (const line of text.split(/\r?\n/)) {
-    if (!quote && /^\s*\[/.test(line)) inside = HEAD.test(line);
+  text.split(/\r?\n/).forEach((line, i) => {
+    if (headers.has(i + 1)) inside = HEAD.test(line); // a "[" inside a text or an array is no header
     (inside ? ours : keep).push(line);
-    for (const m of line.matchAll(/"""|'''/g)) { if (!quote) quote = m[0]; else if (quote === m[0]) quote = null; }
-  }
+  });
   return { eol, keep, ours };
 }
 const tomlText = (s) => JSON.stringify(s).replace(/\u007f/g, '\\u007f');
@@ -84,7 +85,7 @@ export function agentStates(where) {
         const entry = readObject(text, a.file).mcpServers?.[NAME];
         if (entry) Object.assign(state, { connected: true, vault: vaultIn(entry.args), missing: typeof entry.command === 'string' && path.isAbsolute(entry.command) && !fs.existsSync(entry.command) });
       } else {
-        const { ours } = tomlParts(text);
+        const { ours } = tomlParts(text, a.file);
         if (ours.length) Object.assign(state, { connected: true, vault: vaultIn(tomlArgs(ours)) });
       }
     } catch (err) { if (err instanceof CliError) state.problem = err.message; }
@@ -123,7 +124,7 @@ function change(id, entry, where) {
     else delete data.mcpServers[NAME];
     after = JSON.stringify(data, null, indentOf(text)) + (before === null || text.endsWith('\n') ? '\n' : '');
   } else {
-    const { eol, keep, ours } = tomlParts(text.replace(/^\uFEFF/, ''));
+    const { eol, keep, ours } = tomlParts(text.replace(/^\uFEFF/, ''), agent.file);
     if (!entry && !ours.length) return { agent, changed: false };
     if (keep.some((l) => /^\s*mcp_servers\s*(?:=|\.\s*agentlore)/.test(l))) throw new CliError(agent.file + ' lists its servers in a way AgentLore can\'t change safely, so it was left alone.', 1);
     while (keep.length && !keep.at(-1).trim()) keep.pop();

@@ -2,9 +2,14 @@
 // raw HTML in a document is shown as text, and only safe link targets become links.
 const TICK = String.fromCharCode(96);
 
-export const escapeHtml = (s) => String(s)
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const SPECIAL = /[&<>"']/;
+export const escapeHtml = (s) => {
+  const t = String(s);
+  if (!SPECIAL.test(t)) return t;
+  return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+};
 
+const CODE_SPAN = new RegExp('(' + TICK + '+)([\\s\\S]*?[^' + TICK + '])\\1(?!' + TICK + ')', 'g');
 const SAFE_URL = /^(?:https?:\/\/|mailto:)/i;
 
 /** resolve(target, style) returns a vault path, or null when the link is broken. */
@@ -18,24 +23,25 @@ function inline(text, resolve) {
     return keep('<span class="broken" title="No document with this name">' + escapeHtml(label) + '</span>');
   };
   let s = String(text).replace(/\u0000/g, '');
-  s = s.replace(new RegExp('(' + TICK + '+)([\\s\\S]*?[^' + TICK + '])\\1(?!' + TICK + ')', 'g'), (_, t, code) => keep('<code>' + escapeHtml(code.trim()) + '</code>'));
-  s = s.replace(/!?\[\[([^[\]\n]+?)\]\]/g, (_, inner) => {
+  if (s.includes(TICK)) s = s.replace(CODE_SPAN, (_, t, code) => keep('<code>' + escapeHtml(code.trim()) + '</code>'));
+  if (s.includes('[[')) s = s.replace(/!?\[\[([^[\]\n]+?)\]\]/g, (_, inner) => {
     const [target, alias] = inner.split('|');
     return internal(target, (alias || target).trim(), 'wiki');
   });
-  s = s.replace(/(!?)\[([^[\]\n]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g, (_, bang, label, url) => {
+  if (s.includes('](')) s = s.replace(/(!?)\[([^[\]\n]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g, (_, bang, label, url) => {
     if (SAFE_URL.test(url)) return keep('<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(label || url) + '</a>');
     if (bang || /^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith('//')) return keep(escapeHtml(label || url));
     let target = url;
     try { target = decodeURIComponent(url); } catch { /* keep as written */ }
     return internal(target, label || url, 'markdown');
   });
-  s = s.replace(/\bhttps?:\/\/[^\s<>\u0000]*[^\s<>\u0000.,;:!?)\]'"]/g, (url) => keep('<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(url) + '</a>'));
-  s = escapeHtml(s)
+  if (s.includes('://')) s = s.replace(/\bhttps?:\/\/[^\s<>\u0000]*[^\s<>\u0000.,;:!?)\]'"]/g, (url) => keep('<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(url) + '</a>'));
+  s = escapeHtml(s);
+  if (s.includes('*')) s = s
     .replace(/\*\*([^\s*](?:[\s\S]*?[^\s*])?)\*\*/g, '<strong>$1</strong>')
-    .replace(/(^|[^\w*])\*([^\s*](?:[^*\n]*[^\s*])?)\*(?![\w*])/g, '$1<em>$2</em>')
-    .replace(/(^|[^\w])_([^\s_](?:[^_\n]*[^\s_])?)_(?!\w)/g, '$1<em>$2</em>')
-    .replace(/~~([^~\n]+)~~/g, '<del>$1</del>');
+    .replace(/(^|[^\w*])\*([^\s*](?:[^*\n]*[^\s*])?)\*(?![\w*])/g, '$1<em>$2</em>');
+  if (s.includes('_')) s = s.replace(/(^|[^\w])_([^\s_](?:[^_\n]*[^\s_])?)_(?!\w)/g, '$1<em>$2</em>');
+  if (s.includes('~~')) s = s.replace(/~~([^~\n]+)~~/g, '<del>$1</del>');
   // A link label can hold a kept piece of its own, so put pieces back until none is left.
   for (let i = 0; i < 4 && s.includes('\u0000'); i++) s = s.replace(/\u0000(\d+)\u0000/g, (_, n) => kept[n] ?? '');
   return s;

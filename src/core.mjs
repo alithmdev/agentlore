@@ -175,8 +175,7 @@ export function stripMarkdown(md) {
     .replace(/```[\s\S]*?```/g, (b) => b.replace(/```\w*/g, ''))
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (_, t, label) => label || t)
-    .replace(/[#>*_~|]/g, ' ')
-    .replace(/\s+/g, ' ')
+    .replace(/[#>*_~|\s]+/g, ' ')
     .trim();
 }
 

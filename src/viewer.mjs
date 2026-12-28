@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { CliError, stripMarkdown } from './core.mjs';
-import { listDocs, redactSecrets } from './vault.mjs';
+import { listDocs, once, plainText, redactSecrets } from './vault.mjs';
 import { extractLinks, linkResolver } from './links.mjs';
 import { lintVault } from './lint.mjs';
 import { renderMarkdown } from './markdown.mjs';
@@ -28,6 +28,21 @@ export function journalEntries(doc) {
     if (f) cur.fields.push([f[1].trim(), f[2].trim()]);
   }
   return entries;
+}
+
+/** The page of one note. It is made again only when one of its links now leads somewhere else. */
+function html(d, resolve) {
+  const to = (target, style) => resolve({ from: d.path, target, style });
+  const kept = once(d, 'page', () => ({}));
+  if (kept.html === undefined || !kept.links.every(([target, style, hit]) => to(target, style) === hit)) {
+    kept.links = [];
+    kept.html = renderMarkdown(d.body.replace(/^\s*#\s+.*(?:\r?\n|$)/, ''), (target, style) => {
+      const hit = to(target, style);
+      kept.links.push([target, style, hit]);
+      return hit;
+    });
+  }
+  return kept.html;
 }
 
 /** Everything the page shows, as plain data. */
@@ -52,8 +67,8 @@ export function viewData(vault, docs = listDocs(vault)) {
       source: d.data.source ? String(d.data.source) : undefined,
       date: String(d.data.created || d.data.date || (/(\d{4}-\d{2}-\d{2})/.exec(d.path) || [])[1] || '').slice(0, 10),
       why: d.kind === 'decision' ? part(d.body, 'Why') || part(d.body, 'Decision') : undefined,
-      html: renderMarkdown(d.body.replace(/^\s*#\s+.*(?:\r?\n|$)/, ''), (target, style) => resolve({ from: d.path, target, style })),
-      text: stripMarkdown(d.body).slice(0, 20000),
+      html: html(d, resolve),
+      text: plainText(d).slice(0, 20000),
       from: [...from.get(d.path)],
     })),
     entries: docs.filter((d) => d.kind === 'journal').flatMap(journalEntries).reverse() // newest first, also within one minute
@@ -103,7 +118,7 @@ export function signature(vault) {
       const full = path.join(dir, e.name);
       if (e.isDirectory()) walk(full);
       else if (e.isFile() && /\.(md|markdown)$/i.test(e.name)) {
-        try { const s = fs.statSync(full); hash.update(full + '|' + s.mtimeMs + '|' + s.size + '\n'); } catch { /* gone since the listing */ }
+        try { const s = fs.statSync(full); hash.update(full + '|' + s.mtimeMs + '|' + s.ctimeMs + '|' + s.size + '\n'); } catch { /* gone since the listing */ }
       }
     }
   };

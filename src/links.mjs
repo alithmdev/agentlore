@@ -2,13 +2,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { toPosix } from './core.mjs';
-import { relPath } from './vault.mjs';
+import { once, relPath } from './vault.mjs';
 
 const FENCE = String.fromCharCode(96).repeat(3);
 const TICK = String.fromCharCode(96);
 const WIKI = /(!?)\[\[([^\]\n]+?)\]\]/g;
 const MD = /(!?)\[[^\]\n]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
 const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
+const INLINE_CODE = new RegExp(TICK + '[^' + TICK + ']*' + TICK + '?', 'g');
 
 function stripCode(text) {
   // Blank out fenced and inline code so examples are not treated as links.
@@ -26,22 +27,20 @@ function stripCode(text) {
       out.push(' '.repeat(line.length));
       continue;
     }
-    let s = '';
-    let inCode = false;
-    for (const ch of line) {
-      if (ch === TICK) { inCode = !inCode; s += ' '; continue; }
-      s += inCode ? ' ' : ch;
-    }
-    out.push(s);
+    out.push(line.includes(TICK) ? line.replace(INLINE_CODE, (code) => ' '.repeat(code.length)) : line);
   }
   return out.join('\n');
 }
 
-export function extractLinks(doc) {
+export const extractLinks = (doc) => once(doc, 'links', (d) => Object.freeze(findLinks(d).map(Object.freeze)));
+
+function findLinks(doc) {
   const out = [];
+  if (!doc.text.includes('[')) return out;
   const lines = stripCode(doc.text).split(/\r?\n/);
   lines.forEach((line, i) => {
     let m;
+    if (!line.includes('[')) return;
     WIKI.lastIndex = 0;
     while ((m = WIKI.exec(line))) {
       const [targetPart, alias] = m[2].split('|');
@@ -62,6 +61,10 @@ export function extractLinks(doc) {
 }
 
 const noExt = (p) => p.replace(/\.(md|markdown)$/i, '');
+
+// Most targets are tidy already, and path.normalize is slow when there are thousands of links.
+const UNTIDY = /(?:^|\/)\.{0,2}(?:\/|$)|[\\:]/;
+const tidy = (p) => (UNTIDY.test(p) ? toPosix(path.normalize(p)) : p);
 
 /** True for the folder's own content. A sibling such as "vault-old" does not count. */
 const inside = (root, abs) => abs === root || abs.startsWith(root.endsWith(path.sep) ? root : root + path.sep);
@@ -90,14 +93,10 @@ function resolveWith(vault, link, byPath, byName, order) {
   const t = link.target;
   if (!t) return link.from; // [[#heading]] inside the same file
 
-  const candidates = [];
-  if (link.style === 'markdown') {
-    candidates.push(toPosix(path.normalize(path.join(path.dirname(link.from), t))));
-    candidates.push(toPosix(path.normalize(t.replace(/^\//, ''))));
-  } else {
-    candidates.push(toPosix(path.normalize(t.replace(/^\//, ''))));
-    candidates.push(toPosix(path.normalize(path.join(path.dirname(link.from), t))));
-  }
+  const folder = link.from.slice(0, link.from.lastIndexOf('/') + 1);
+  const fromRoot = tidy(t.replace(/^\//, ''));
+  const fromHere = UNTIDY.test(t) ? toPosix(path.normalize(path.join(path.dirname(link.from), t))) : tidy(folder + t);
+  const candidates = link.style === 'markdown' ? [fromHere, fromRoot] : [fromRoot, fromHere];
   for (const c of candidates) {
     const key = c.toLowerCase();
     if (byPath.has(key)) return byPath.get(key);

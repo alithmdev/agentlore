@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { CliError, isoLocal, ymd, hhmm, slugify, stringifyFrontmatter, writeFileAtomic, writeNewFile } from './core.mjs';
-import { DEFAULT_CONFIG, META_DIR, CONFIG_FILE, listDocs, redactSecrets, relPath, resolveDoc, safeJoin } from './vault.mjs';
+import { DEFAULT_CONFIG, META_DIR, CONFIG_FILE, listDocs, loadDoc, redactSecrets, relPath, resolveDoc, safeJoin } from './vault.mjs';
 
 const INSTRUCTIONS = `# Agent instructions
 
@@ -128,8 +128,9 @@ export function setDecisionStatus(vault, ref, status, docs = listDocs(vault)) {
   stillThere(vault);
   status = String(status ?? '').toLowerCase();
   if (!DECISION_STATUSES.includes(status)) throw new CliError('status must be one of: ' + DECISION_STATUSES.join(', '), 2);
-  const doc = findDecision(vault, ref, docs);
-  if (!doc) throw new CliError('no decision matches "' + ref + '"', 1);
+  const found = findDecision(vault, ref, docs);
+  if (!found) throw new CliError('no decision matches "' + ref + '"', 1);
+  const doc = loadDoc(vault, found.abs); // what is written is made from the file itself
   const before = String(doc.data.status || 'accepted').toLowerCase();
   if (before === status && doc.data.status) return { path: doc.path, title: doc.title, before, status, changed: false };
   const eol = doc.text.includes('\r\n') ? '\r\n' : '\n';

@@ -1,0 +1,1607 @@
+{
+ "storage": [
+  [
+   "journal/0014-doc.md",
+   0.137,
+   "Heading storage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker..."
+  ],
+  [
+   "notes/0030-doc.md",
+   0.137,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "decisions/0016-doc.md",
+   0.136,
+   "...ing Straße ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis..."
+  ],
+  [
+   "decisions/0031-doc.md",
+   0.136,
+   "Heading storage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker..."
+  ],
+  [
+   "decisions/0040-doc.md",
+   0.135,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "decisions/0010-doc.md",
+   0.134,
+   "Heading queue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export stora..."
+  ],
+  [
+   "decisions/0013-doc.md",
+   0.134,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "decisions/0028-doc.md",
+   0.134,
+   "Heading storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Gr..."
+  ],
+  [
+   "decisions/0034-doc.md",
+   0.134,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "journal/0011-doc.md",
+   0.134,
+   "Heading storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Gr..."
+  ],
+  [
+   "journal/0017-doc.md",
+   0.134,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "journal/0020-doc.md",
+   0.134,
+   "Heading cache worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage expo..."
+  ]
+ ],
+ "storage worker": [
+  [
+   "decisions/0010-doc.md",
+   0.387,
+   "Heading queue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export stora..."
+  ],
+  [
+   "decisions/0028-doc.md",
+   0.386,
+   "Heading storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Gr..."
+  ],
+  [
+   "journal/0017-doc.md",
+   0.386,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "journal/0020-doc.md",
+   0.386,
+   "Heading cache worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage expo..."
+  ],
+  [
+   "decisions/0034-doc.md",
+   0.385,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "journal/0011-doc.md",
+   0.384,
+   "Heading storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Gr..."
+  ],
+  [
+   "journal/0002-doc.md",
+   0.382,
+   "...ding Größe Straße Größe ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache que..."
+  ],
+  [
+   "journal/0035-doc.md",
+   0.382,
+   "...aße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue..."
+  ],
+  [
+   "decisions/0040-doc.md",
+   0.381,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "journal/0047-doc.md",
+   0.381,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "notes/0003-doc.md",
+   0.381,
+   "Heading cache worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage expo..."
+  ],
+  [
+   "notes/0045-doc.md",
+   0.381,
+   "Heading storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Gr..."
+  ]
+ ],
+ "Speicher": [
+  [
+   "notes/0018-doc.md",
+   2.332,
+   "...s spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0036-doc.md",
+   2.332,
+   "...s spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0000-doc.md",
+   2.252,
+   "...s spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0009-doc.md",
+   2.151,
+   "...s spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0027-doc.md",
+   2.125,
+   "...s spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0045-doc.md",
+   2.099,
+   "...s spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ]
+ ],
+ "größe": [
+  [
+   "decisions/0004-doc.md",
+   0.219,
+   "...ing export redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ü..."
+  ],
+  [
+   "journal/0038-doc.md",
+   0.217,
+   "...ing export redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ü..."
+  ],
+  [
+   "journal/0005-doc.md",
+   0.216,
+   "Heading cache Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ü..."
+  ],
+  [
+   "decisions/0022-doc.md",
+   0.215,
+   "Heading cache Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ü..."
+  ],
+  [
+   "journal/0026-doc.md",
+   0.215,
+   "Heading Straße Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue..."
+  ],
+  [
+   "notes/0021-doc.md",
+   0.215,
+   "...ing export redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ü..."
+  ],
+  [
+   "notes/0039-doc.md",
+   0.215,
+   "Heading cache Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ü..."
+  ],
+  [
+   "decisions/0025-doc.md",
+   0.214,
+   "Heading worker cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße S..."
+  ],
+  [
+   "journal/0002-doc.md",
+   0.214,
+   "Heading Größe Straße Größe ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache..."
+  ],
+  [
+   "journal/0008-doc.md",
+   0.214,
+   "Heading worker cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße S..."
+  ],
+  [
+   "notes/0009-doc.md",
+   0.214,
+   "Heading Straße Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue..."
+  ],
+  [
+   "decisions/0019-doc.md",
+   0.213,
+   "Heading Größe Straße Größe ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache..."
+  ]
+ ],
+ "ÜBER die Brücke": [
+  [
+   "notes/0018-doc.md",
+   10.643,
+   "...rites one file. Zoë fragt: wie groß ist die Größe über die Brücke? This spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0036-doc.md",
+   10.643,
+   "...rites one file. Zoë fragt: wie groß ist die Größe über die Brücke? This spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0000-doc.md",
+   10.418,
+   "...rites one file. Zoë fragt: wie groß ist die Größe über die Brücke? const foo = 1; // storage foo```bar and foobar barbaz web This spans two lines, bold and a ta..."
+  ],
+  [
+   "notes/0006-doc.md",
+   9.004,
+   "...rites one file. Zoë fragt: wie groß ist die Größe über die Brücke?"
+  ],
+  [
+   "notes/0012-doc.md",
+   8.895,
+   "...rites one file. Zoë fragt: wie groß ist die Größe über die Brücke?"
+  ],
+  [
+   "notes/0042-doc.md",
+   8.895,
+   "...rites one file. Zoë fragt: wie groß ist die Größe über die Brücke?"
+  ],
+  [
+   "notes/0030-doc.md",
+   8.789,
+   "...rites one file. Zoë fragt: wie groß ist die Größe über die Brücke?"
+  ],
+  [
+   "notes/0024-doc.md",
+   8.617,
+   "...rites one file. Zoë fragt: wie groß ist die Größe über die Brücke? const foo = 1; // storage foo```bar and foobar barbaz web"
+  ],
+  [
+   "notes/0009-doc.md",
+   7.07,
+   "...es, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0027-doc.md",
+   6.984,
+   "...es, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0045-doc.md",
+   6.9,
+   "...es, bold and a table Der Speicher läuft über die Brücke."
+  ]
+ ],
+ "müller straße": [
+  [
+   "decisions/0028-doc.md",
+   0.218,
+   "...ng storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe S..."
+  ],
+  [
+   "journal/0011-doc.md",
+   0.216,
+   "...ng storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe S..."
+  ],
+  [
+   "journal/0029-doc.md",
+   0.216,
+   "Heading ünï Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï c..."
+  ],
+  [
+   "decisions/0001-doc.md",
+   0.215,
+   "Heading redis queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe St..."
+  ],
+  [
+   "decisions/0046-doc.md",
+   0.215,
+   "Heading ünï Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï c..."
+  ],
+  [
+   "journal/0002-doc.md",
+   0.215,
+   "Heading Größe Straße Größe ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache..."
+  ],
+  [
+   "journal/0035-doc.md",
+   0.215,
+   "Heading redis queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe St..."
+  ],
+  [
+   "decisions/0004-doc.md",
+   0.214,
+   "...port redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Grö..."
+  ],
+  [
+   "decisions/0019-doc.md",
+   0.214,
+   "Heading Größe Straße Größe ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache..."
+  ],
+  [
+   "journal/0026-doc.md",
+   0.214,
+   "Heading Straße Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue..."
+  ],
+  [
+   "notes/0033-doc.md",
+   0.214,
+   "Heading Straße ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker r..."
+  ],
+  [
+   "decisions/0016-doc.md",
+   0.213,
+   "Heading Straße ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker r..."
+  ]
+ ],
+ "ünï": [
+  [
+   "journal/0032-doc.md",
+   0.219,
+   "Heading queue ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße..."
+  ],
+  [
+   "notes/0015-doc.md",
+   0.219,
+   "Heading queue ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße..."
+  ],
+  [
+   "decisions/0031-doc.md",
+   0.217,
+   "...torage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker queue cac..."
+  ],
+  [
+   "journal/0047-doc.md",
+   0.217,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "decisions/0013-doc.md",
+   0.216,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "decisions/0046-doc.md",
+   0.215,
+   "Heading ünï Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï c..."
+  ],
+  [
+   "journal/0014-doc.md",
+   0.215,
+   "...torage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker queue cac..."
+  ],
+  [
+   "journal/0029-doc.md",
+   0.215,
+   "Heading ünï Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï c..."
+  ],
+  [
+   "notes/0012-doc.md",
+   0.215,
+   "Heading ünï Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï c..."
+  ],
+  [
+   "decisions/0016-doc.md",
+   0.214,
+   "Heading Straße ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker r..."
+  ],
+  [
+   "notes/0033-doc.md",
+   0.213,
+   "Heading Straße ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker r..."
+  ],
+  [
+   "decisions/0010-doc.md",
+   0.211,
+   "...export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export storage redis worker queue cache...."
+  ]
+ ],
+ "export cache queue": [
+  [
+   "journal/0023-doc.md",
+   0.65,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "journal/0041-doc.md",
+   0.648,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "journal/0005-doc.md",
+   0.647,
+   "Heading cache Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ü..."
+  ],
+  [
+   "decisions/0040-doc.md",
+   0.646,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "notes/0039-doc.md",
+   0.645,
+   "Heading cache Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ü..."
+  ],
+  [
+   "decisions/0004-doc.md",
+   0.641,
+   "Heading export redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage export storage. storage redis worker queue cac..."
+  ],
+  [
+   "decisions/0022-doc.md",
+   0.64,
+   "Heading cache Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ü..."
+  ],
+  [
+   "notes/0021-doc.md",
+   0.638,
+   "Heading export redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage export storage. storage redis worker queue cac..."
+  ],
+  [
+   "decisions/0007-doc.md",
+   0.637,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "decisions/0034-doc.md",
+   0.635,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "journal/0017-doc.md",
+   0.634,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "decisions/0010-doc.md",
+   0.632,
+   "Heading queue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export stora..."
+  ]
+ ],
+ "\"background worker\"": [
+  [
+   "notes/0042-doc.md",
+   0.316,
+   "Heading worker cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße S..."
+  ],
+  [
+   "notes/0006-doc.md",
+   0.312,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "notes/0024-doc.md",
+   0.309,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "notes/0036-doc.md",
+   0.308,
+   "...ding Größe Straße Größe ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache que..."
+  ],
+  [
+   "notes/0030-doc.md",
+   0.307,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "notes/0012-doc.md",
+   0.303,
+   "...ünï Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache que..."
+  ],
+  [
+   "notes/0000-doc.md",
+   0.3,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "notes/0018-doc.md",
+   0.293,
+   "...aße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue..."
+  ]
+ ],
+ "\"Zoë fragt\"": [
+  [
+   "notes/0006-doc.md",
+   0.226,
+   "...is A background worker writes one file. Zoë fragt: wie groß ist die Größe über die Brücke?"
+  ],
+  [
+   "notes/0012-doc.md",
+   0.222,
+   "...nï A background worker writes one file. Zoë fragt: wie groß ist die Größe über die Brücke?"
+  ],
+  [
+   "notes/0042-doc.md",
+   0.222,
+   "...ße A background worker writes one file. Zoë fragt: wie groß ist die Größe über die Brücke?"
+  ],
+  [
+   "notes/0030-doc.md",
+   0.218,
+   "...ge A background worker writes one file. Zoë fragt: wie groß ist die Größe über die Brücke?"
+  ],
+  [
+   "notes/0024-doc.md",
+   0.212,
+   "...er A background worker writes one file. Zoë fragt: wie groß ist die Größe über die Brücke? const foo = 1; // storage foo```bar and foobar barbaz web"
+  ],
+  [
+   "notes/0018-doc.md",
+   0.209,
+   "...ße A background worker writes one file. Zoë fragt: wie groß ist die Größe über die Brücke? This spans two lines, bold and a table Der Speicher läuft über die Br..."
+  ],
+  [
+   "notes/0036-doc.md",
+   0.209,
+   "...he A background worker writes one file. Zoë fragt: wie groß ist die Größe über die Brücke? This spans two lines, bold and a table Der Speicher läuft über die Br..."
+  ],
+  [
+   "notes/0000-doc.md",
+   0.2,
+   "...is A background worker writes one file. Zoë fragt: wie groß ist die Größe über die Brücke? const foo = 1; // storage foo```bar and foobar barbaz web This spans..."
+  ]
+ ],
+ "\"one file\" storage": [
+  [
+   "RULES.md",
+   0.528,
+   "Rules Storage is one file. Cache nothing."
+  ],
+  [
+   "notes/0030-doc.md",
+   0.456,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "notes/0012-doc.md",
+   0.434,
+   "...raße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker red..."
+  ],
+  [
+   "notes/0000-doc.md",
+   0.43,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "notes/0006-doc.md",
+   0.43,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "notes/0042-doc.md",
+   0.424,
+   "...öße ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis..."
+  ],
+  [
+   "notes/0024-doc.md",
+   0.42,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "notes/0036-doc.md",
+   0.415,
+   "...raße Größe ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker red..."
+  ],
+  [
+   "notes/0018-doc.md",
+   0.405,
+   "...öße ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis..."
+  ]
+ ],
+ "\"spans two\nlines\"": [
+  [
+   "notes/0018-doc.md",
+   0.53,
+   "...roß ist die Größe über die Brücke? This spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0036-doc.md",
+   0.53,
+   "...roß ist die Größe über die Brücke? This spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0000-doc.md",
+   0.51,
+   "...ge foo```bar and foobar barbaz web This spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0009-doc.md",
+   0.486,
+   "...röße ünï cache queue worker redis. This spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0027-doc.md",
+   0.479,
+   "...orage export storage redis worker. This spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0045-doc.md",
+   0.473,
+   "...rker queue cache ünï Größe Straße. This spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ]
+ ],
+ "storage -redis": [
+  [
+   "RULES.md",
+   1.442,
+   "Rules Storage is one file. Cache nothing."
+  ],
+  [
+   "docs/long.md",
+   0.338,
+   "...here filler text here filler text here storage worker at the very end and more filler and more filler and more filler and more filler and more filler and more..."
+  ]
+ ],
+ "worker -\"background worker\"": [
+  [
+   "decisions/0010-doc.md",
+   0.208,
+   "...ueue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export storage redis..."
+  ],
+  [
+   "journal/0020-doc.md",
+   0.208,
+   "Heading cache worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage expo..."
+  ],
+  [
+   "decisions/0028-doc.md",
+   0.207,
+   "Heading storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Gr..."
+  ],
+  [
+   "journal/0002-doc.md",
+   0.207,
+   "...ding Größe Straße Größe ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache que..."
+  ],
+  [
+   "notes/0003-doc.md",
+   0.207,
+   "Heading cache worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage expo..."
+  ],
+  [
+   "decisions/0034-doc.md",
+   0.206,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "decisions/0037-doc.md",
+   0.206,
+   "Heading cache worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage expo..."
+  ],
+  [
+   "journal/0011-doc.md",
+   0.206,
+   "Heading storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Gr..."
+  ],
+  [
+   "journal/0017-doc.md",
+   0.206,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "journal/0044-doc.md",
+   0.206,
+   "...ueue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export storage redis..."
+  ],
+  [
+   "journal/0035-doc.md",
+   0.205,
+   "...aße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue..."
+  ],
+  [
+   "notes/0027-doc.md",
+   0.205,
+   "...ueue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export storage redis..."
+  ]
+ ],
+ "-storage export": [
+  [
+   "notes/twin-a.md",
+   0.426,
+   "Twin queue export"
+  ],
+  [
+   "notes/twin-b.md",
+   0.426,
+   "Twin queue export"
+  ]
+ ],
+ "cache -größe": [
+  [
+   "RULES.md",
+   2.284,
+   "Rules Storage is one file. Cache nothing."
+  ]
+ ],
+ "tag:db": [
+  [
+   "journal/0017-doc.md",
+   0,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "decisions/0025-doc.md",
+   0,
+   "Heading worker cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße S..."
+  ],
+  [
+   "journal/0041-doc.md",
+   0,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "journal/0005-doc.md",
+   0,
+   "Heading cache Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ü..."
+  ],
+  [
+   "decisions/0013-doc.md",
+   0,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "journal/0029-doc.md",
+   0,
+   "Heading ünï Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï c..."
+  ],
+  [
+   "decisions/0037-doc.md",
+   0,
+   "Heading cache worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage expo..."
+  ],
+  [
+   "decisions/0001-doc.md",
+   0,
+   "Heading redis queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe St..."
+  ],
+  [
+   "notes/0045-doc.md",
+   0,
+   "Heading storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Gr..."
+  ],
+  [
+   "notes/0009-doc.md",
+   0,
+   "Heading Straße Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue..."
+  ],
+  [
+   "notes/0033-doc.md",
+   0,
+   "Heading Straße ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker r..."
+  ],
+  [
+   "notes/0021-doc.md",
+   0,
+   "Heading export redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage export storage. storage redis worker queue cac..."
+  ]
+ ],
+ "tag:area storage": [
+  [
+   "decisions/0031-doc.md",
+   0.041,
+   "Heading storage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker..."
+  ],
+  [
+   "decisions/0013-doc.md",
+   0.04,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "journal/0005-doc.md",
+   0.04,
+   "...öße ünï cache queue worker redis. redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis..."
+  ],
+  [
+   "journal/0011-doc.md",
+   0.04,
+   "Heading storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Gr..."
+  ],
+  [
+   "journal/0017-doc.md",
+   0.04,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "journal/0029-doc.md",
+   0.04,
+   "...raße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker red..."
+  ],
+  [
+   "journal/0035-doc.md",
+   0.04,
+   "...öße ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis..."
+  ],
+  [
+   "journal/0047-doc.md",
+   0.04,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "notes/0015-doc.md",
+   0.04,
+   "...ße ünï cache queue worker. worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis..."
+  ],
+  [
+   "notes/0033-doc.md",
+   0.04,
+   "...ing Straße ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis..."
+  ],
+  [
+   "notes/0045-doc.md",
+   0.04,
+   "Heading storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Gr..."
+  ],
+  [
+   "decisions/0025-doc.md",
+   0.039,
+   "...öße ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis..."
+  ]
+ ],
+ "type:decision": [
+  [
+   "decisions/0007-doc.md",
+   0,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "decisions/0034-doc.md",
+   0,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "decisions/0025-doc.md",
+   0,
+   "Heading worker cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße S..."
+  ],
+  [
+   "decisions/0016-doc.md",
+   0,
+   "Heading Straße ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker r..."
+  ],
+  [
+   "decisions/0043-doc.md",
+   0,
+   "Heading Straße Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue..."
+  ],
+  [
+   "decisions/0004-doc.md",
+   0,
+   "Heading export redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage export storage. storage redis worker queue cac..."
+  ],
+  [
+   "decisions/0031-doc.md",
+   0,
+   "Heading storage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker..."
+  ],
+  [
+   "decisions/0022-doc.md",
+   0,
+   "Heading cache Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ü..."
+  ],
+  [
+   "decisions/0013-doc.md",
+   0,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "decisions/0040-doc.md",
+   0,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "decisions/0037-doc.md",
+   0,
+   "Heading cache worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage expo..."
+  ],
+  [
+   "decisions/0001-doc.md",
+   0,
+   "Heading redis queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe St..."
+  ]
+ ],
+ "type:decision status:accepted worker": [
+  [
+   "decisions/0010-doc.md",
+   0.078,
+   "...ueue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export storage redis..."
+  ],
+  [
+   "decisions/0034-doc.md",
+   0.077,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "decisions/0037-doc.md",
+   0.077,
+   "Heading cache worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage expo..."
+  ],
+  [
+   "decisions/0001-doc.md",
+   0.075,
+   "...aße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue..."
+  ],
+  [
+   "decisions/0019-doc.md",
+   0.075,
+   "...ding Größe Straße Größe ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache que..."
+  ],
+  [
+   "decisions/0022-doc.md",
+   0.075,
+   "...öße Straße Straße Größe ünï cache queue worker redis. redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue w..."
+  ],
+  [
+   "decisions/0025-doc.md",
+   0.075,
+   "Heading worker cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße S..."
+  ],
+  [
+   "decisions/0043-doc.md",
+   0.075,
+   "Heading Straße Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue..."
+  ],
+  [
+   "decisions/0046-doc.md",
+   0.075,
+   "...ünï Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache que..."
+  ],
+  [
+   "decisions/0013-doc.md",
+   0.072,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "decisions/0007-doc.md",
+   0.071,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "decisions/0031-doc.md",
+   0.07,
+   "Heading storage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker..."
+  ]
+ ],
+ "path:notes/ export": [
+  [
+   "notes/0021-doc.md",
+   0.141,
+   "Heading export redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage export storage. storage redis worker queue cac..."
+  ],
+  [
+   "notes/0006-doc.md",
+   0.14,
+   "...Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage..."
+  ],
+  [
+   "notes/0024-doc.md",
+   0.137,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "notes/0039-doc.md",
+   0.136,
+   "...cache queue worker redis. redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage..."
+  ],
+  [
+   "notes/0003-doc.md",
+   0.127,
+   "Heading cache worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage expo..."
+  ],
+  [
+   "notes/0033-doc.md",
+   0.126,
+   "...ße ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage..."
+  ],
+  [
+   "notes/0009-doc.md",
+   0.124,
+   "...ße ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis stor..."
+  ],
+  [
+   "notes/0027-doc.md",
+   0.123,
+   "Heading queue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export stora..."
+  ],
+  [
+   "notes/twin-a.md",
+   0.123,
+   "Twin queue export"
+  ],
+  [
+   "notes/twin-b.md",
+   0.123,
+   "Twin queue export"
+  ],
+  [
+   "notes/0045-doc.md",
+   0.122,
+   "...ï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage..."
+  ],
+  [
+   "notes/0036-doc.md",
+   0.12,
+   "...ße ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis stora..."
+  ]
+ ],
+ "in:journal": [
+  [
+   "journal/0026-doc.md",
+   0,
+   "Heading Straße Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue..."
+  ],
+  [
+   "journal/0017-doc.md",
+   0,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "journal/0044-doc.md",
+   0,
+   "Heading queue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export stora..."
+  ],
+  [
+   "journal/0008-doc.md",
+   0,
+   "Heading worker cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße S..."
+  ],
+  [
+   "journal/0035-doc.md",
+   0,
+   "Heading redis queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe St..."
+  ],
+  [
+   "journal/0023-doc.md",
+   0,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "journal/0014-doc.md",
+   0,
+   "Heading storage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker..."
+  ],
+  [
+   "journal/0041-doc.md",
+   0,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "journal/0005-doc.md",
+   0,
+   "Heading cache Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ü..."
+  ],
+  [
+   "journal/0032-doc.md",
+   0,
+   "Heading queue ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße..."
+  ],
+  [
+   "journal/0029-doc.md",
+   0,
+   "Heading ünï Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï c..."
+  ],
+  [
+   "journal/0020-doc.md",
+   0,
+   "Heading cache worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage expo..."
+  ]
+ ],
+ "owner:müller": [
+  [
+   "journal/0035-doc.md",
+   0,
+   "Heading redis queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe St..."
+  ],
+  [
+   "decisions/0007-doc.md",
+   0,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "journal/0014-doc.md",
+   0,
+   "Heading storage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker..."
+  ],
+  [
+   "decisions/0028-doc.md",
+   0,
+   "Heading storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Gr..."
+  ],
+  [
+   "notes/0042-doc.md",
+   0,
+   "Heading worker cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße S..."
+  ],
+  [
+   "notes/0000-doc.md",
+   0,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "notes/0021-doc.md",
+   0,
+   "Heading export redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage export storage. storage redis worker queue cac..."
+  ]
+ ],
+ "tags:ops": [
+  [
+   "journal/0035-doc.md",
+   0,
+   "Heading redis queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe St..."
+  ],
+  [
+   "decisions/0007-doc.md",
+   0,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "decisions/0043-doc.md",
+   0,
+   "Heading Straße Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue..."
+  ],
+  [
+   "journal/0023-doc.md",
+   0,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "decisions/0031-doc.md",
+   0,
+   "Heading storage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker..."
+  ],
+  [
+   "journal/0047-doc.md",
+   0,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "journal/0011-doc.md",
+   0,
+   "Heading storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Gr..."
+  ],
+  [
+   "decisions/0019-doc.md",
+   0,
+   "Heading Größe Straße Größe ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache..."
+  ],
+  [
+   "notes/0015-doc.md",
+   0,
+   "Heading queue ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße..."
+  ],
+  [
+   "notes/0039-doc.md",
+   0,
+   "Heading cache Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ü..."
+  ],
+  [
+   "notes/0003-doc.md",
+   0,
+   "Heading cache worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage expo..."
+  ],
+  [
+   "notes/0027-doc.md",
+   0,
+   "Heading queue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export stora..."
+  ]
+ ],
+ "stor": [
+  [
+   "RULES.md",
+   0.083,
+   "Rules Storage is one file. Cache nothing."
+  ],
+  [
+   "journal/0002-doc.md",
+   0.054,
+   "...raße Größe ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker red..."
+  ],
+  [
+   "notes/0006-doc.md",
+   0.054,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "journal/0014-doc.md",
+   0.053,
+   "Heading storage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker..."
+  ],
+  [
+   "journal/0026-doc.md",
+   0.053,
+   "...raße Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker re..."
+  ],
+  [
+   "journal/0038-doc.md",
+   0.053,
+   "...öße. Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker re..."
+  ],
+  [
+   "journal/0044-doc.md",
+   0.053,
+   "Heading queue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export stora..."
+  ],
+  [
+   "notes/0012-doc.md",
+   0.053,
+   "...raße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker red..."
+  ],
+  [
+   "notes/0042-doc.md",
+   0.053,
+   "...öße ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis..."
+  ],
+  [
+   "decisions/0001-doc.md",
+   0.052,
+   "...öße ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis..."
+  ],
+  [
+   "decisions/0007-doc.md",
+   0.052,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "journal/0020-doc.md",
+   0.052,
+   "Heading cache worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage expo..."
+  ]
+ ],
+ "orag work": [
+  [
+   "journal/0002-doc.md",
+   0.154,
+   "...ding Größe Straße Größe ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache que..."
+  ],
+  [
+   "notes/0006-doc.md",
+   0.154,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "journal/0014-doc.md",
+   0.151,
+   "Heading storage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker..."
+  ],
+  [
+   "journal/0026-doc.md",
+   0.151,
+   "Heading Straße Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue..."
+  ],
+  [
+   "journal/0038-doc.md",
+   0.151,
+   "Heading export redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage export storage. storage redis worker queue cac..."
+  ],
+  [
+   "journal/0044-doc.md",
+   0.151,
+   "Heading queue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export stora..."
+  ],
+  [
+   "notes/0012-doc.md",
+   0.151,
+   "...ünï Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache que..."
+  ],
+  [
+   "notes/0042-doc.md",
+   0.151,
+   "Heading worker cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße S..."
+  ],
+  [
+   "decisions/0001-doc.md",
+   0.15,
+   "...aße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue..."
+  ],
+  [
+   "decisions/0007-doc.md",
+   0.15,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "notes/0030-doc.md",
+   0.149,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "decisions/0013-doc.md",
+   0.148,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ]
+ ],
+ "ab": [],
+ "foobar barbaz": [
+  [
+   "journal/0008-doc.md",
+   5.977,
+   "...const foo = 1; // storage foo```bar and foobar barbaz web"
+  ],
+  [
+   "notes/0024-doc.md",
+   5.91,
+   "...const foo = 1; // storage foo```bar and foobar barbaz web"
+  ],
+  [
+   "journal/0032-doc.md",
+   5.896,
+   "...const foo = 1; // storage foo```bar and foobar barbaz web"
+  ],
+  [
+   "notes/0000-doc.md",
+   5.631,
+   "...const foo = 1; // storage foo```bar and foobar barbaz web This spans two lines, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "decisions/0016-doc.md",
+   5.455,
+   "...const foo = 1; // storage foo```bar and foobar barbaz web"
+  ],
+  [
+   "decisions/0040-doc.md",
+   5.388,
+   "...const foo = 1; // storage foo```bar and foobar barbaz web"
+  ]
+ ],
+ "https example": [
+  [
+   "journal/0008-doc.md",
+   4.02,
+   "Heading worker cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße S..."
+  ],
+  [
+   "notes/0024-doc.md",
+   3.96,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "journal/0032-doc.md",
+   3.948,
+   "Heading queue ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße..."
+  ],
+  [
+   "notes/0000-doc.md",
+   3.713,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "decisions/0016-doc.md",
+   3.562,
+   "Heading Straße ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker r..."
+  ],
+  [
+   "decisions/0040-doc.md",
+   3.505,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ]
+ ],
+ "zzzz": [],
+ "the and of": [
+  [
+   "journal/0026-doc.md",
+   0,
+   "Heading Straße Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue..."
+  ],
+  [
+   "journal/0017-doc.md",
+   0,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "journal/0044-doc.md",
+   0,
+   "Heading queue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export stora..."
+  ],
+  [
+   "journal/0008-doc.md",
+   0,
+   "Heading worker cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße S..."
+  ],
+  [
+   "journal/0035-doc.md",
+   0,
+   "Heading redis queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe St..."
+  ],
+  [
+   "decisions/0007-doc.md",
+   0,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "decisions/0034-doc.md",
+   0,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "decisions/0025-doc.md",
+   0,
+   "Heading worker cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße S..."
+  ],
+  [
+   "decisions/0016-doc.md",
+   0,
+   "Heading Straße ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker r..."
+  ],
+  [
+   "decisions/0043-doc.md",
+   0,
+   "Heading Straße Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue..."
+  ],
+  [
+   "journal/0023-doc.md",
+   0,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "journal/0014-doc.md",
+   0,
+   "Heading storage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker..."
+  ]
+ ],
+ "type:note -export": [
+  [
+   "notes/empty.md",
+   0,
+   ""
+  ]
+ ],
+ "heading": [
+  [
+   "journal/0002-doc.md",
+   0.175,
+   "Heading Größe Straße Größe ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache..."
+  ],
+  [
+   "notes/0006-doc.md",
+   0.175,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "journal/0014-doc.md",
+   0.174,
+   "Heading storage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker..."
+  ],
+  [
+   "journal/0026-doc.md",
+   0.174,
+   "Heading Straße Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue..."
+  ],
+  [
+   "journal/0038-doc.md",
+   0.174,
+   "Heading export redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage export storage. storage redis worker queue cac..."
+  ],
+  [
+   "journal/0044-doc.md",
+   0.174,
+   "Heading queue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export stora..."
+  ],
+  [
+   "notes/0012-doc.md",
+   0.174,
+   "Heading ünï Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï c..."
+  ],
+  [
+   "notes/0042-doc.md",
+   0.174,
+   "Heading worker cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße S..."
+  ],
+  [
+   "decisions/0001-doc.md",
+   0.173,
+   "Heading redis queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe St..."
+  ],
+  [
+   "decisions/0007-doc.md",
+   0.173,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "decisions/0013-doc.md",
+   0.172,
+   "Heading ünï queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage..."
+  ],
+  [
+   "decisions/0019-doc.md",
+   0.172,
+   "Heading Größe Straße Größe ünï cache queue worker redis storage export. export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache..."
+  ]
+ ],
+ "status:proposed": [
+  [
+   "decisions/0016-doc.md",
+   0,
+   "Heading Straße ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker r..."
+  ],
+  [
+   "decisions/0004-doc.md",
+   0,
+   "Heading export redis worker queue cache ünï Größe Straße Straße Größe. Größe ünï cache queue worker redis storage export storage. storage redis worker queue cac..."
+  ],
+  [
+   "decisions/0040-doc.md",
+   0,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "decisions/0028-doc.md",
+   0,
+   "Heading storage worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis storage export storage redis. redis worker queue cache ünï Gr..."
+  ]
+ ],
+ "kind:journal -zoë": [
+  [
+   "journal/0026-doc.md",
+   0,
+   "Heading Straße Größe ünï cache queue worker redis storage export storage. storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue..."
+  ],
+  [
+   "journal/0017-doc.md",
+   0,
+   "Heading worker storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage r..."
+  ],
+  [
+   "journal/0044-doc.md",
+   0,
+   "Heading queue redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export stora..."
+  ],
+  [
+   "journal/0008-doc.md",
+   0,
+   "Heading worker cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage export storage redis worker queue. queue cache ünï Größe Straße S..."
+  ],
+  [
+   "journal/0035-doc.md",
+   0,
+   "Heading redis queue cache ünï Größe Straße Straße Größe ünï cache. cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe St..."
+  ],
+  [
+   "journal/0023-doc.md",
+   0,
+   "Heading Größe cache queue worker redis storage export storage redis worker. worker queue cache ünï Größe Straße Straße Größe ünï. ünï cache queue worker redis s..."
+  ],
+  [
+   "journal/0014-doc.md",
+   0,
+   "Heading storage storage redis worker queue cache ünï Größe Straße Straße. Straße Größe ünï cache queue worker redis storage export. export storage redis worker..."
+  ],
+  [
+   "journal/0041-doc.md",
+   0,
+   "Heading redis export storage redis worker queue cache ünï Größe Straße. Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis w..."
+  ],
+  [
+   "journal/0005-doc.md",
+   0,
+   "Heading cache Größe Straße Straße Größe ünï cache queue worker redis. redis storage export storage redis worker queue cache ünï. ünï Größe Straße Straße Größe ü..."
+  ],
+  [
+   "journal/0032-doc.md",
+   0,
+   "Heading queue ünï Größe Straße Straße Größe ünï cache queue worker. worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße..."
+  ],
+  [
+   "journal/0029-doc.md",
+   0,
+   "Heading ünï Straße Straße Größe ünï cache queue worker redis storage. storage export storage redis worker queue cache ünï Größe. Größe Straße Straße Größe ünï c..."
+  ],
+  [
+   "journal/0020-doc.md",
+   0,
+   "Heading cache worker redis storage export storage redis worker queue cache. cache ünï Größe Straße Straße Größe ünï cache queue. queue worker redis storage expo..."
+  ]
+ ],
+ "\"über die brücke\" tag:db": [
+  [
+   "notes/0009-doc.md",
+   1.246,
+   "...es, bold and a table Der Speicher läuft über die Brücke."
+  ],
+  [
+   "notes/0045-doc.md",
+   1.216,
+   "...es, bold and a table Der Speicher läuft über die Brücke."
+  ]
+ ]
+}

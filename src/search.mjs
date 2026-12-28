@@ -1,5 +1,6 @@
 // Ranked full-text search (BM25) with field boosts, filters, phrases and exclusions.
-import { asList, stripMarkdown, tokenize } from './core.mjs';
+import { asList, tokenize } from './core.mjs';
+import { once, plainText } from './vault.mjs';
 
 const K1 = 1.2;
 const B = 0.75;
@@ -40,9 +41,32 @@ function fieldTokens(doc) {
     title: tokenize(doc.title),
     tags: doc.tags.flatMap((t) => [t, ...tokenize(t)]),
     headings: tokenize(headingsOf(doc.body)),
-    body: tokenize(stripMarkdown(doc.body)),
+    body: tokenize(plainText(doc)),
   };
 }
+
+/** The search words of a note: how much each counts in one short text, and the length of the note. */
+function wordsOf(doc) {
+  const tf = new Map();
+  let len = 0;
+  for (const [field, toks] of Object.entries(fieldTokens(doc))) {
+    const w = FIELD_WEIGHTS[field];
+    len += toks.length * w;
+    for (const t of toks) tf.set(t, (tf.get(t) || 0) + w);
+  }
+  let words = '\n';
+  for (const [t, n] of tf) if (!/[\t\n]/.test(t)) words += t + '\t' + n + '\n';
+  return { words, len };
+}
+
+function countOf(words, term) {
+  const i = words.indexOf('\n' + term + '\t');
+  if (i === -1) return 0;
+  const from = i + term.length + 2;
+  return Number(words.slice(from, words.indexOf('\n', from)));
+}
+
+const lower = (doc) => once(doc, 'lower', (d) => (d.title + '\n' + d.body).toLowerCase());
 
 function matchesFilter(doc, { key, value }) {
   if (key === 'tag' || key === 'tags') return doc.tags.some((t) => t === value || t.startsWith(value + '/'));
@@ -54,10 +78,10 @@ function matchesFilter(doc, { key, value }) {
 }
 
 export function snippet(doc, terms, width = 160) {
-  const text = stripMarkdown(doc.body).replace(/\s+/g, ' ');
-  const lower = text.toLowerCase();
+  const text = plainText(doc);
+  const low = text.toLowerCase();
   let at = -1;
-  for (const t of terms) { const i = lower.indexOf(t); if (i !== -1 && (at === -1 || i < at)) at = i; }
+  for (const t of terms) { const i = low.indexOf(t); if (i !== -1 && (at === -1 || i < at)) at = i; }
   if (at === -1) at = 0;
   const start = Math.max(0, at - Math.floor(width / 4));
   let s = text.slice(start, start + width).trim();
@@ -74,52 +98,44 @@ export function searchDocs(docs, query, { limit = 10 } = {}) {
   const q = typeof query === 'string' ? parseQuery(query) : query;
   const pool = docs.filter((d) =>
     q.filters.every((f) => matchesFilter(d, f)) &&
-    !q.exclude.some((x) => (d.title + '\n' + d.body + '\n' + d.tags.join(' ')).toLowerCase().includes(x)) &&
-    q.phrases.every((p) => (d.title + '\n' + d.body).toLowerCase().includes(p)),
+    !q.exclude.some((x) => (lower(d) + '\n' + d.tags.join(' ').toLowerCase()).includes(x)) &&
+    q.phrases.every((p) => lower(d).includes(p)),
   );
 
   if (q.terms.length === 0) {
     return pool
-      .map((d) => ({ doc: d, score: 0, snippet: snippet(d, []) }))
-      .sort((a, b) => String(b.doc.data.updated || b.doc.data.created || '').localeCompare(String(a.doc.data.updated || a.doc.data.created || '')) || b.doc.mtime - a.doc.mtime)
-      .slice(0, limit);
+      .sort((a, b) => String(b.data.updated || b.data.created || '').localeCompare(String(a.data.updated || a.data.created || '')) || b.mtime - a.mtime)
+      .slice(0, limit)
+      .map((d) => ({ doc: d, score: 0, snippet: snippet(d, []) }));
   }
 
+  // Per word of the query: how much it counts in the note, or -1 when it is only part of a longer word.
   const indexed = pool.map((doc) => {
-    const f = fieldTokens(doc);
-    const tf = new Map();
-    let len = 0;
-    for (const [field, toks] of Object.entries(f)) {
-      const w = FIELD_WEIGHTS[field];
-      len += toks.length * w;
-      for (const t of toks) tf.set(t, (tf.get(t) || 0) + w);
-    }
-    return { doc, tf, len, plain: (doc.title + ' ' + doc.body).toLowerCase() };
+    const { words, len } = once(doc, 'words', wordsOf);
+    const found = q.terms.map((term) => countOf(words, term) || (lower(doc).includes(term) ? -1 : 0));
+    return { doc, len, found };
   });
   const N = indexed.length || 1;
   const avgLen = indexed.reduce((s, x) => s + x.len, 0) / N || 1;
-  const df = new Map();
-  for (const term of q.terms) {
-    df.set(term, indexed.filter((x) => x.tf.has(term) || x.plain.includes(term)).length);
-  }
+  const df = q.terms.map((_, i) => indexed.reduce((n, x) => n + (x.found[i] ? 1 : 0), 0));
 
   const results = [];
   for (const x of indexed) {
     let score = 0;
     let matched = 0;
-    for (const term of q.terms) {
-      let tf = x.tf.get(term) || 0;
-      if (!tf && term.length >= 4 && x.plain.includes(term)) tf = 0.5; // substring fallback
+    for (const [i, term] of q.terms.entries()) {
+      let tf = x.found[i];
+      if (tf < 0) tf = term.length >= 4 ? 0.5 : 0; // substring fallback
       if (!tf) continue;
       matched++;
-      const n = df.get(term) || 0;
-      const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5));
+      const idf = Math.log(1 + (N - df[i] + 0.5) / (df[i] + 0.5));
       score += idf * ((tf * (K1 + 1)) / (tf + K1 * (1 - B + B * (x.len / avgLen))));
     }
     if (!matched) continue;
     score *= 1 + 0.25 * (matched - 1); // reward docs matching more query terms
     if (q.phrases.length) score *= 1.5;
-    results.push({ doc: x.doc, score: Math.round(score * 1000) / 1000, snippet: snippet(x.doc, q.terms) });
+    results.push({ doc: x.doc, score: Math.round(score * 1000) / 1000 });
   }
-  return results.sort((a, b) => b.score - a.score || a.doc.path.localeCompare(b.doc.path)).slice(0, limit);
+  return results.sort((a, b) => b.score - a.score || a.doc.path.localeCompare(b.doc.path)).slice(0, limit)
+    .map((r) => ({ ...r, snippet: snippet(r.doc, q.terms) }));
 }

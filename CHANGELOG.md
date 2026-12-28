@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Much faster with thousands of notes. AgentLore keeps each note in memory and reads it again only when its file changed, so a change from another program still shows at the next look. It keeps about 200 MB of text at most.
+- A first search, a first look and long link lists take less time too. Search results are the same as before.
+- A damaged Codex settings file is now noticed: a header or an array that is not closed, a text in quotes that never ends, or a key without "=". The file is left alone and the line is named.
+- A comment with three quotes in the Codex settings no longer makes AgentLore lose track of its own entry there.
+
 ## [0.3.1] - 2026-12-28
 
 - AgentLore is an app you download and install (0.3.0 was never released), for Windows, Mac and Linux. It needs nothing else, no Node and no terminal.
