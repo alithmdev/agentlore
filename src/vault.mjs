@@ -1,6 +1,7 @@
 // Vault discovery, configuration, document loading, and secret redaction.
 import fs from 'node:fs';
 import path from 'node:path';
+import { promisify } from 'node:util';
 import { CliError, asList, parseFrontmatter, readJson, stripMarkdown, toPosix } from './core.mjs';
 
 export const META_DIR = '.agentlore';
@@ -166,6 +167,37 @@ function look(vault, abs, rel, had) {
     if (err.code === 'ENOENT') return null;
     throw err;
   }
+}
+
+/**
+ * Reads the notes of a vault that is not kept yet, many files at a time, so that the listDocs right
+ * after it takes a fraction of the time. It only fills the memory: listDocs looks at every file as always.
+ */
+export function readAhead(vault) {
+  if (stores.has(vault.root)) return;
+  if (!reading.has(vault.root)) reading.set(vault.root, readAll(vault).finally(() => reading.delete(vault.root)));
+  return reading.get(vault.root);
+}
+const reading = new Map(); // vault folder -> the reading that is under way
+
+async function readAll(vault) {
+  const left = walk(vault.root, '', new Set(vault.config.ignore), []);
+  const stat = promisify(fs.stat), read = promisify(fs.readFile);
+  const found = new Map();
+  let room = KEEP.chars;
+  await Promise.all(Array.from({ length: 32 }, async () => {
+    while (left.length && room > 0) {
+      const [abs, rel] = left.pop();
+      try {
+        const s = await stat(abs);
+        const settled = Date.now() - Math.max(s.mtimeMs, s.ctimeMs) > KEEP.settle;
+        const text = await read(abs, 'utf8');
+        room -= text.length;
+        found.set(abs, { doc: freeze(parseDoc(vault, abs, rel, s, text)), ctime: s.ctimeMs, ino: s.ino, settled });
+      } catch { /* listDocs meets it again and says what is wrong */ }
+    }
+  }));
+  if (!stores.has(vault.root)) stores.set(vault.root, found);
 }
 
 /** Every note of the vault, as it is on the disk now. The notes are frozen: copy one to change it. */

@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-28
+
+- A big project opens much faster and takes less memory. The app now sends the list first, and the full text of a note when you open it.
+- If a text takes a moment, the page says it is loading. If it does not arrive, it says so and has a button to try again.
+- On opening a project, the number next to "Problems" shows a moment after the list.
+- A saved copy from `agentlore export` still has every text in it. What your agent reads is the same as before.
+
 ## [0.3.2] - 2026-12-28
 
 - Much faster with thousands of notes. AgentLore keeps each note in memory and reads it again only when its file changed, so a change from another program still shows at the next look. It keeps about 200 MB of text at most.

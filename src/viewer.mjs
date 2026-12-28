@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { CliError, stripMarkdown } from './core.mjs';
-import { listDocs, once, plainText, redactSecrets } from './vault.mjs';
+import { listDocs, loadDoc, once, plainText, readAhead, redactSecrets } from './vault.mjs';
 import { extractLinks, linkResolver } from './links.mjs';
 import { lintVault } from './lint.mjs';
 import { renderMarkdown } from './markdown.mjs';
@@ -45,9 +45,9 @@ function html(d, resolve) {
   return kept.html;
 }
 
-/** Everything the page shows, as plain data. */
-export function viewData(vault, docs = listDocs(vault)) {
-  const resolve = linkResolver(vault, docs);
+/** Where every link leads, and who links to whom. It keeps only paths and titles, no texts. */
+function linksOf(vault, docs) {
+  const resolve = linkResolver(vault, docs.map(({ path, title }) => ({ path, title })));
   const from = new Map(docs.map((d) => [d.path, new Set()]));
   for (const d of docs) {
     for (const l of extractLinks(d)) {
@@ -55,7 +55,18 @@ export function viewData(vault, docs = listDocs(vault)) {
       if (hit && hit !== d.path && from.has(hit)) from.get(hit).add(d.path);
     }
   }
-  const lint = lintVault(vault, docs);
+  return { resolve, from };
+}
+
+/** What only the page of one note shows. The running app gives it when the note is opened. */
+const opened = (d, { resolve, from }) => ({ source: d.data.source ? String(d.data.source) : undefined, html: html(d, resolve), from: [...from.get(d.path)] });
+
+/**
+ * Everything the page shows, as plain data. "whole" puts every text in, for the saved copy that has
+ * nobody to ask. Without it there is only what the lists show.
+ */
+export function viewData(vault, docs = listDocs(vault), { whole = true, problems = true } = {}) {
+  const links = whole ? linksOf(vault, docs) : null;
   return {
     name: vault.config.name,
     docs: docs.map((d) => ({
@@ -64,17 +75,40 @@ export function viewData(vault, docs = listDocs(vault)) {
       kind: d.kind,
       tags: d.tags,
       status: d.kind === 'decision' ? String(d.data.status || 'accepted').toLowerCase() : undefined,
-      source: d.data.source ? String(d.data.source) : undefined,
       date: String(d.data.created || d.data.date || (/(\d{4}-\d{2}-\d{2})/.exec(d.path) || [])[1] || '').slice(0, 10),
       why: d.kind === 'decision' ? part(d.body, 'Why') || part(d.body, 'Decision') : undefined,
-      html: html(d, resolve),
-      text: plainText(d).slice(0, 20000),
-      from: [...from.get(d.path)],
+      ...(whole ? { ...opened(d, links), text: plainText(d).slice(0, 20000) } : {}),
     })),
     entries: docs.filter((d) => d.kind === 'journal').flatMap(journalEntries).reverse() // newest first, also within one minute
       .sort((a, b) => (b.day + b.time.padStart(5, '0')).localeCompare(a.day + a.time.padStart(5, '0'))),
-    problems: lint.issues.filter((i) => i.level !== 'info').map((i) => ({ level: i.level, file: i.file, line: i.line || null, message: i.message })),
+    problems: problems ? problemsOf(vault, docs) : null, // null: not looked for yet, the page asks
   };
+}
+
+const problemsOf = (vault, docs) => lintVault(vault, docs).issues.filter((i) => i.level !== 'info').map((i) => ({ level: i.level, file: i.file, line: i.line || null, message: i.message }));
+
+/** The first search needs every note without its marks. Made while nothing else waits, a few at a time. */
+function prepare(docs, at = 0) {
+  for (const d of docs.slice(at, at + 100)) plainText(d);
+  if (at + 100 < docs.length) setImmediate(() => { try { prepare(docs, at + 100); } catch { /* the search does it itself */ } });
+}
+
+/** Which project a list belongs to, so that a window with an old list never gets a note of another one. */
+const projectId = (vault) => crypto.createHash('sha1').update(vault.root).digest('hex').slice(0, 12);
+
+/**
+ * One note of the list, read from its file now, or null. The path from the browser never names a file,
+ * it only picks a note of the list. And the file must still be where the list found it, not behind a
+ * link that has taken its place since.
+ */
+function openNote(vault, listed, rel) {
+  const abs = listed.files.get(rel);
+  if (!abs) return null;
+  try {
+    if (fs.realpathSync(abs) !== path.join(fs.realpathSync(vault.root), rel)) return null;
+    listed.links ||= linksOf(vault, listed.docs);
+    return opened(loadDoc(vault, abs), listed.links);
+  } catch { return null; } // gone or unreadable
 }
 
 function part(body, name) {
@@ -162,18 +196,27 @@ export function createViewer(vault, version, { app = false, inWindow = false, wh
     const b = Buffer.from(key);
     return a.length === b.length && crypto.timingSafeEqual(a, b);
   };
+  if (vault) readAhead(vault); // already while the window or the browser is still on its way
+  // The notes of the last list and where they are, so that opening one note reads only that one.
+  // On opening, "quick" leaves the problems for later: looking for them takes longer than the list.
+  let listed = null;
+  const list = (quick) => {
+    const docs = listDocs(vault);
+    listed = { root: vault.root, docs, files: new Map(docs.map((d) => [d.path, d.abs])), links: null };
+    return { ...viewData(vault, docs, { whole: false, problems: !quick }), project: projectId(vault) };
+  };
   // Everything the page needs to draw itself, with or without an open vault.
   const gone = () => Boolean(vault) && !fs.existsSync(vault.root);
-  const all = () => {
+  const all = (quick) => {
     const lost = app && gone() ? vault.root : undefined;
     if (lost) vault = null;
-    return { lost, ...now() };
+    return { lost, ...now(quick) };
   };
-  const now = () => ({
-    mark: vault ? signature(vault) : '', data: vault ? viewData(vault) : null,
+  const now = (quick) => ({
+    mark: vault ? signature(vault) : '', data: vault ? list(quick) : null,
     ...(app ? { home: homeData(where), agents: agentStates(where), root: vault ? vault.root : null } : {}),
   });
-  const server = http.createServer((req, res) => {
+  const server = http.createServer(async (req, res) => {
     const send = (code, type, body, extra = {}) => {
       res.writeHead(code, {
         'content-type': type + '; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff',
@@ -189,11 +232,28 @@ export function createViewer(vault, version, { app = false, inWindow = false, wh
       const url = new URL(req.url, 'http://127.0.0.1');
       if (req.method === 'GET' && url.pathname === '/') {
         if (!same(url.searchParams.get('key'))) return send(403, 'text/plain', 'This address needs its key. Use the full link that "agentlore open" printed.');
-        return send(200, 'text/html', page({ live: true, app, inWindow, version, key, ...all() }, newNonce()));
+        if (vault) await readAhead(vault);
+        return send(200, 'text/html', page({ live: true, app, inWindow, version, key, ...all(true) }, newNonce()));
       }
       if (!same(req.headers['x-agentlore-key'])) return json(403, { error: 'wrong key' });
       if (req.method === 'GET' && url.pathname === '/api/mark') return json(200, { mark: gone() ? 'gone' : vault ? signature(vault) : '' });
       if (req.method === 'GET' && url.pathname === '/api/data') return json(200, all());
+      // What the list leaves out: the text of one note, and on opening the problems.
+      if (req.method === 'GET' && (url.pathname === '/api/doc' || url.pathname === '/api/problems')) {
+        // A browser names the page that asks when it is another one.
+        if (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host) return json(403, { error: 'wrong origin' });
+        if (!vault || url.searchParams.get('project') !== projectId(vault)) return json(409, { error: 'another project is open now' });
+        if (listed?.root !== vault.root) list(true);
+        if (url.pathname === '/api/problems') {
+          const of = listed, at = vault;
+          json(200, { problems: problemsOf(at, of.docs) });
+          // And while nothing else waits, what the first opened note and the first search need.
+          // It only saves time later, so a fault here must not stop the program.
+          return setImmediate(() => { try { of.links ||= linksOf(at, of.docs); prepare(of.docs); } catch { /* asked for again when it is needed */ } });
+        }
+        const note = openNote(vault, listed, url.searchParams.get('path'));
+        return note ? json(200, note) : json(404, { error: 'not found' });
+      }
       if (req.method === 'GET' && url.pathname === '/api/search') {
         if (!vault) return json(200, { hits: [] });
         return json(200, { hits: searchDocs(listDocs(vault), url.searchParams.get('q') || '', { limit: 40 }).map((h) => ({ path: h.doc.path, snippet: h.snippet })) });
@@ -209,7 +269,7 @@ export function createViewer(vault, version, { app = false, inWindow = false, wh
         if (size > 1024 * 1024) { if (!res.headersSent) json(413, { error: 'too long, the limit is 1 MB' }); req.destroy(); return; }
         chunks.push(c);
       });
-      req.on('end', () => {
+      req.on('end', async () => {
         if (res.headersSent) return;
         try {
           const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
@@ -217,8 +277,9 @@ export function createViewer(vault, version, { app = false, inWindow = false, wh
           if (!vault && (write || url.pathname === '/api/connect')) throw new CliError('Open a project first.', 2);
           if (write) return json(200, { saved: write(vault, body), ...all() });
           const done = act(body, where, vault);
-          if ('vault' in done) { vault = done.vault; if (vault) remember(vault, where); }
-          json(200, { saved: done.saved, ...all() });
+          const opening = 'vault' in done;
+          if (opening) { vault = done.vault; if (vault) { remember(vault, where); await readAhead(vault); } }
+          json(200, { saved: done.saved, ...all(opening) });
         } catch (err) { json(400, { error: err.message }); }
       });
     } catch (err) {

@@ -47,12 +47,16 @@ async function app(root) {
   const base = 'http://127.0.0.1:' + server.address().port;
   const get = async (url) => (await fetch(base + url, { headers: { 'x-agentlore-key': key } })).text();
   const first = await time('app: first page', () => get('/?key=' + key));
-  console.log('app: size of the page'.padEnd(36) + String(Math.round(first.length / 1e6)).padStart(6) + ' MB');
+  console.log('app: size of the page'.padEnd(36) + String(Math.round(Buffer.byteLength(first) / 1e3)).padStart(6) + ' KB');
+  // What the page asks for by itself, once the list is on the screen. Older AgentLore had it all in the page.
+  const { project } = JSON.parse(/const BOOT = (.*);\n/.exec(first)[1]).data;
+  if (project) await time('app: problems, after the list', () => get('/api/problems?project=' + project));
   await time('app: first search', () => get('/api/search?q=' + encodeURIComponent(QUERY)));
   await time('app: second search', () => get('/api/search?q=export+cache'));
   await time('app: look for changes', () => get('/api/mark'));
   fs.appendFileSync(path.join(root, 'notes', 'note-1.md'), '\nchanged\n');
   await time('app: data after one note changed', () => get('/api/data'));
+  if (project) await time('app: open one note', () => get('/api/doc?path=notes%2Fnote-2.md&project=' + project));
   memory('app: memory');
   server.close();
   server.closeAllConnections();

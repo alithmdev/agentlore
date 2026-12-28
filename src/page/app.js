@@ -29,9 +29,10 @@
     const t = new Date(d + 'T12:00:00');
     return isNaN(t) ? d : t.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
   };
+  const short = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); // made once: thousands of rows use it
   const shortDay = (d) => {
     const t = new Date(d + 'T12:00:00');
-    return isNaN(t) ? d : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    return isNaN(t) ? d : short.format(t);
   };
   const count = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
 
@@ -73,6 +74,26 @@
       rest.length > 0 && el('dl', {}, rest.map((f) => [el('dt', {}, f[0]), el('dd', {}, plain(f[1]))]))));
   }
 
+  // The list has no texts. A note's own is asked for when it is opened. A saved copy has them all.
+  let note = {}; // the note opened last: { key, got, mark, asking, slow, failed, paint }
+  function need(d) {
+    const key = data.project + ' ' + d.path;
+    if (note.key !== key) note = { key };
+    const n = note;
+    if ((n.got && n.mark === mark) || (n.asking && n.asking.mark === mark)) return;
+    const turn = { mark };
+    Object.assign(n, { asking: turn, slow: false, failed: false });
+    const late = setTimeout(() => { if (n.asking === turn) { n.slow = true; n.paint(); } }, 150);
+    call('/api/doc?path=' + encodeURIComponent(d.path) + '&project=' + data.project, null, AbortSignal.timeout(10000))
+      .then((got) => { if (n.asking === turn) Object.assign(n, { got, mark: turn.mark }); })
+      .catch(async (e) => {
+        if (n.asking !== turn) return;
+        if (e.status !== 409) n.failed = true;
+        else await call('/api/data').then(take).catch(() => { n.failed = true; }); // another project is open by now
+      })
+      .finally(() => { clearTimeout(late); if (n.asking === turn) { n.asking = null; n.slow = false; n.paint(); } });
+  }
+
   const views = {
     now() {
       const nextOf = (e) => (e.fields.find((f) => f[0].toLowerCase() === 'next') || [])[1];
@@ -106,6 +127,7 @@
         : none('The log is empty. Each finished piece of work gets one entry: what was done, why, and what comes next.')];
     },
     problems() {
+      if (!data.problems) return [el('div', { class: 'head' }, el('h1', {}, 'Problems')), none('Looking for problems\u2026')];
       return [el('div', { class: 'head' }, el('h1', {}, 'Problems')), rows(data.problems.map((p) => el('li', {}, el('a', { class: 'title', href: link(p.file) }, p.file + (p.line ? ', line ' + p.line : '')), el('p', { class: p.level === 'error' ? 'wrong' : 'meta' }, p.message))),
         'No broken links, no secrets, nothing missing.')];
     },
@@ -130,15 +152,31 @@
       const d = data.docs.find((x) => x.path === path);
       if (!d) return [el('h1', {}, 'This document is gone'), none('It was moved, renamed or deleted: ' + path)];
       const text = el('div', { class: 'text' });
-      text.innerHTML = d.html;
+      const waiting = el('div', { class: 'waiting', role: 'status' });
+      const by = el('span');
+      const linked = el('div');
       const fact = (name, ...v) => el('div', {}, el('h2', {}, name), v);
-      return [el('article', { class: 'doc' }, el('div', {}, el('h1', {}, d.title), text), el('aside', { class: 'side', 'aria-label': 'About this document' },
+      if (live) need(d);
+      const n = live ? note : { got: d };
+      let shown;
+      const again = () => { n.failed = false; need(d); n.paint(); main.focus({ preventScroll: true }); };
+      // Puts in what has arrived. Text that did not change is left alone, so that a selection stays.
+      n.paint = () => {
+        const { got } = n;
+        if (got && got.html !== shown) text.innerHTML = shown = got.html;
+        by.textContent = got && got.source ? ' by ' + got.source : '';
+        linked.replaceChildren(...(got && got.from.length ? [el('h2', {}, 'Linked from'), el('ul', {}, got.from.map((p) => el('li', {}, el('a', { href: link(p) }, (data.docs.find((x) => x.path === p) || { title: p }).title))))] : []));
+        waiting.replaceChildren(...(n.failed ? [el('p', { class: 'wrong' }, 'The text of this note did not arrive.'), el('button', { type: 'button', on: { click: again } }, 'Try again')]
+          : n.slow && !got ? [el('p', { class: 'meta' }, 'Loading this note\u2026')] : []));
+      };
+      n.paint();
+      return [el('article', { class: 'doc' }, el('div', {}, el('h1', {}, d.title), waiting, text), el('aside', { class: 'side', 'aria-label': 'About this document' },
         d.kind === 'decision' && fact('Where it stands', live
           ? el('select', { 'aria-label': 'Where it stands', on: { change: (e) => change(d, e.target.value) } }, Object.keys(WORDS).map((k) => el('option', { value: k, selected: k === d.status }, WORDS[k])))
           : WORDS[d.status] || d.status),
-        d.date && fact('Written', shortDay(d.date) + (d.source ? ' by ' + d.source : '')),
+        d.date && fact('Written', shortDay(d.date), by),
         d.tags.length > 0 && fact('Tags', d.tags.map((t) => '#' + t).join(' ')),
-        d.from.length > 0 && fact('Linked from', el('ul', {}, d.from.map((p) => el('li', {}, el('a', { href: link(p) }, (data.docs.find((x) => x.path === p) || { title: p }).title))))),
+        linked,
         fact('File', el('code', {}, d.path))))];
     },
   };
@@ -198,9 +236,9 @@
 
   function drawNav(at) {
     const items = [['now', 'Now', ''], ['decisions', 'Decisions', decisions().length], ['notes', 'Notes', others().length], ['log', 'Log', data.entries.length]];
-    if (live) items.push(['problems', 'Problems', data.problems.length]);
+    if (live) items.push(['problems', 'Problems', data.problems ? data.problems.length : '\u2026']);
     if (BOOT.app) items.push(['agents', 'Agents', agents.filter((a) => a.connected && sameFolder(a.vault)).length]);
-    $('nav').replaceChildren(...items.map(([id, name, n]) => el('a', { href: '#/' + id, 'aria-current': at === id ? 'page' : null, class: id === 'problems' && n ? 'bad' : null }, name, el('span', {}, String(n)))));
+    $('nav').replaceChildren(...items.map(([id, name, n]) => el('a', { href: '#/' + id, 'aria-current': at === id ? 'page' : null, class: id === 'problems' && n > 0 ? 'bad' : null }, name, el('span', {}, String(n)))));
     $('name').textContent = data.name;
   }
 
@@ -244,10 +282,10 @@
     }).filter(Boolean), 'No document has these words. Try fewer or shorter ones.'));
   }
 
-  async function call(url, body) {
-    const res = await fetch(url, { method: body ? 'POST' : 'GET', headers: { 'x-agentlore-key': BOOT.key, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify(body) });
+  async function call(url, body, signal) {
+    const res = await fetch(url, { method: body ? 'POST' : 'GET', headers: { 'x-agentlore-key': BOOT.key, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify(body), signal });
     const out = await res.json();
-    if (!res.ok) throw new Error(out.error || 'That did not work');
+    if (!res.ok) throw Object.assign(new Error(out.error || 'That did not work'), { status: res.status });
     return out;
   }
   let hush;
@@ -305,6 +343,16 @@
     if (e.key === 'n' && live && data) { e.preventDefault(); form('decide'); }
   });
 
+  // A project that was just opened comes without its problems: they take longer to find, so they follow.
+  async function findProblems() {
+    const of = data;
+    try { of.problems = (await call('/api/problems?project=' + of.project)).problems; } catch (e) { if (e.status === 409) return; throw e; } // 409: another project is open by now
+    if (of !== data) return;
+    const [view] = place();
+    const searching = $('find').value.trim();
+    if (view === 'problems' && !searching) draw(); else drawNav(searching ? '' : view);
+  }
+
   if (live) {
     $('write').hidden = false;
     $('write').addEventListener('click', () => form('decide'));
@@ -315,6 +363,7 @@
         try {
           const now = await call('/api/mark');
           if (data && now.mark !== mark && !$('form').open && document.activeElement.tagName !== 'SELECT') take(await call('/api/data'));
+          if (data && !data.problems) await findProblems();
           on = true;
         } catch { on = false; }
         $('state').textContent = on ? 'Live. Follows your files.' : BOOT.app ? 'Closed. Open AgentLore again.' : 'Closed. Run agentlore open again.';
