@@ -1,6 +1,6 @@
 [package]
 name = "agentlore-app"
-version = "0.3.1"
+version = "0.3.2"
 description = "The window of AgentLore, project memory for you and your coding agent."
 authors = ["Alithm"]
 license = "MIT"

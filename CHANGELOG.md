@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## [0.3.2] - 2026-12-28
 
 - Much faster with thousands of notes. AgentLore keeps each note in memory and reads it again only when its file changed, so a change from another program still shows at the next look. It keeps about 200 MB of text at most.
 - A first search, a first look and long link lists take less time too. Search results are the same as before.
