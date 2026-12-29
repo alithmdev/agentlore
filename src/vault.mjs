@@ -180,6 +180,12 @@ export function readAhead(vault) {
 }
 const reading = new Map(); // vault folder -> the reading that is under way
 
+/**
+ * Waits until no note is open any more because of readAhead. Ask this before a note is changed: Windows
+ * doesn't replace an open file, and while replaceFile tries again nothing else runs that could close it.
+ */
+export const readingDone = async (vault) => { try { await reading.get(vault.root); } catch { /* listDocs meets it again */ } };
+
 async function readAll(vault) {
   const left = walk(vault.root, '', new Set(vault.config.ignore), []);
   const stat = promisify(fs.stat), read = promisify(fs.readFile);

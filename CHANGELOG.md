@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.1] - 2026-12-29
+
+- Changing a decision (accepting it, for example) right after opening a project could fail on Windows with "operation not permitted", after the app had stood still for two seconds. It was AgentLore itself that still had the note open for reading. Now it waits until that is done. It was rare, and the decision stayed as it was.
+
 ## [0.4.0] - 2026-12-28
 
 - A big project opens much faster and takes less memory. The app now sends the list first, and the full text of a note when you open it.

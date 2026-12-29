@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { CliError, stripMarkdown } from './core.mjs';
-import { listDocs, loadDoc, once, plainText, readAhead, redactSecrets } from './vault.mjs';
+import { listDocs, loadDoc, once, plainText, readAhead, readingDone, redactSecrets } from './vault.mjs';
 import { extractLinks, linkResolver } from './links.mjs';
 import { lintVault } from './lint.mjs';
 import { renderMarkdown } from './markdown.mjs';
@@ -275,6 +275,9 @@ export function createViewer(vault, version, { app = false, inWindow = false, wh
           const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
           if (!body || typeof body !== 'object' || Array.isArray(body)) throw new CliError('send an object', 2);
           if (!vault && (write || url.pathname === '/api/connect')) throw new CliError('Open a project first.', 2);
+          const at = vault;
+          if (at) await readingDone(at);
+          if (vault !== at) throw new CliError('This project is not open any more.', 1);
           if (write) return json(200, { saved: write(vault, body), ...all() });
           const done = act(body, where, vault);
           const opening = 'vault' in done;

@@ -194,3 +194,23 @@ test('list: a saved copy still has every text in it', () => {
   const page = exportPage(loadVault(sample()), 'x').html;
   for (const word of ['zebrafish', 'quokka', 'narwhal', '"html"', '"from"']) assert.ok(page.includes(word), word);
 });
+
+test('list: a save waits until the app itself has finished reading the notes', async () => {
+  const dir = sample();
+  const file = path.join(dir, 'decisions', '0001-wait.md');
+  const { readFile, renameSync } = fs;
+  const open = new Set();
+  // A slow disk: every note stays open for a while. Windows doesn't let an open file be replaced.
+  fs.readFile = (abs, how, done) => { open.add(abs); setTimeout(() => readFile(abs, how, (...got) => { open.delete(abs); done(...got); }), 400); };
+  fs.renameSync = (from, to) => { if (open.has(to)) throw Object.assign(new Error('EPERM'), { code: 'EPERM' }); return renameSync(from, to); };
+  try {
+    await serving(dir, async ({ post, list }) => {
+      await list(); // the list is there before the reading ahead is over
+      assert.ok(open.has(file), 'the note is still being read');
+      const marked = await post('/api/mark', { path: 'decisions/0001-wait.md', status: 'rejected' });
+      assert.equal(marked.code, 200, marked.text);
+      assert.match(fs.readFileSync(file, 'utf8'), /status: rejected/);
+      assert.deepEqual(fs.readdirSync(path.dirname(file)).filter((f) => f.endsWith('.tmp')), []);
+    });
+  } finally { Object.assign(fs, { readFile, renameSync }); }
+});
